@@ -1,0 +1,106 @@
+{
+  "ma": "tuan-03-bai-1",
+  "tieuDe": "Choosing a Museum",
+  "tuan": 3,
+  "bac": "Giữa B1",
+  "giong": "Mỹ",
+  "thoiLuong": "1 phút 18 giây",
+  "moLuc": "2026-12-28T05:15:00+07:00",
+  "media": "media/tuan-03-bai-1.mp3",
+  "nguon": {
+    "ten": "VOA Learning English, Let’s Learn English Lesson 48: Have You Ever...?",
+    "duongDan": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-48-have-you-ever/3753664.html",
+    "giayPhep": "Phạm vi công cộng: nội dung do VOA Learning English làm, được đăng lại khi ghi nguồn. Đoạn trích khoảng 1 phút 18 giây. Truy cập ngày 03/12/2026."
+  },
+  "viDu": {
+    "cau": "Anna really feels like she and Jean have ____ before.",
+    "dapAn": "met"
+  },
+  "dienTu": [
+    {
+      "cau": "Anna thinks she has seen ____ .",
+      "kyNang": "nghe cụm danh từ"
+    },
+    {
+      "cau": "There are science museums, history museums and ____ .",
+      "kyNang": "nghe liệt kê"
+    },
+    {
+      "cau": "Jean says, “I have never seen ____ !”",
+      "kyNang": "nghe cụm danh từ"
+    },
+    {
+      "cau": "Jean has always liked ____ .",
+      "kyNang": "nghe cụm danh từ"
+    }
+  ],
+  "tracNghiem": [
+    {
+      "cau": "What are Anna and Jean mainly talking about?",
+      "luaChon": [
+        "places Jean can visit in the city",
+        "a museum where Anna works",
+        "a trip they took together last year"
+      ],
+      "kyNang": "hiểu ý chính"
+    },
+    {
+      "cau": "Why does Anna say she can help Jean?",
+      "luaChon": [
+        "She works as a tour guide.",
+        "She has a guidebook with every museum.",
+        "She has lived in the city for a long time."
+      ],
+      "kyNang": "nhận ra ý nói lại bằng lời khác"
+    },
+    {
+      "cau": "What does Anna say about the museums in the city?",
+      "luaChon": [
+        "Only the science museums are interesting.",
+        "Every museum is good, and each one is different.",
+        "Most of the museums are too small."
+      ],
+      "kyNang": "nhận ra ý nói lại bằng lời khác"
+    },
+    {
+      "cau": "How does Anna describe the museum she has visited many times?",
+      "luaChon": [
+        "calm and quiet",
+        "busy and noisy",
+        "new and modern"
+      ],
+      "kyNang": "nhận ra ý nói lại bằng lời khác"
+    },
+    {
+      "cau": "How does Jean feel about Anna’s ideas?",
+      "luaChon": [
+        "She is not sure they are good.",
+        "She likes them and wants to remember them.",
+        "She thinks they are boring."
+      ],
+      "kyNang": "nghe thái độ"
+    }
+  ],
+  "cumTu": [
+    {
+      "cum": "I feel like we’ve met before.",
+      "nghia": "Mình có cảm giác đã gặp nhau rồi."
+    },
+    {
+      "cum": "an unusual museum",
+      "nghia": "một bảo tàng khác lạ"
+    },
+    {
+      "cum": "artistic (art → artistic)",
+      "nghia": "có tính nghệ thuật; tính từ của “art”"
+    },
+    {
+      "cum": "peaceful (peace → peaceful)",
+      "nghia": "yên bình; tính từ của “peace”"
+    },
+    {
+      "cum": "put that on my list",
+      "nghia": "ghi điều đó vào danh sách của mình"
+    }
+  ]
+}

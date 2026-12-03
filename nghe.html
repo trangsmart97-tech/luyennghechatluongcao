@@ -526,7 +526,18 @@
   }
   fetch("bai/" + ma + ".json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { bai = d; bai.ma = bai.ma || ma; hienBai(); })
+    .then(function (d) {
+      bai = d; bai.ma = bai.ma || ma;
+      var t = bai.moLuc ? Date.parse(bai.moLuc) : 0;
+      if (t && Date.now() < t) {  // chưa tới giờ mở (QĐ-060): không hiện câu hỏi, không phát bản ghi
+        var g = new Date(t + 7 * 3600 * 1000), hai = function (n) { return (n < 10 ? "0" : "") + n; };
+        $("tieude").textContent = "Luyện nghe";
+        baoLoi("Bài này mở lúc " + g.getUTCHours() + ":" + hai(g.getUTCMinutes()) + " ngày " + hai(g.getUTCDate()) + "/" +
+          hai(g.getUTCMonth() + 1) + "/" + g.getUTCFullYear() + ". Bạn quay lại đúng giờ nhé.");
+        return;
+      }
+      hienBai();
+    })
     .catch(function () {
       $("tieude").textContent = "Luyện nghe";
       baoLoi("Chưa tìm thấy bài “" + ma + "”. Bạn báo cô giúp nhé.");

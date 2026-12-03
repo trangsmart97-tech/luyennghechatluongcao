@@ -1,0 +1,106 @@
+{
+  "ma": "tuan-04-bai-1",
+  "tieuDe": "A Ride with Anna and Penelope",
+  "tuan": 4,
+  "bac": "Giữa B1",
+  "giong": "Mỹ",
+  "thoiLuong": "1 phút 17 giây",
+  "moLuc": "2027-01-04T05:15:00+07:00",
+  "media": "media/tuan-04-bai-1.mp3",
+  "nguon": {
+    "ten": "VOA Learning English, Let’s Learn English Level 2 Lesson 6: Will It Float?",
+    "duongDan": "https://learningenglish.voanews.com/a/lesson-6-will-it-float/4064553.html",
+    "giayPhep": "Phạm vi công cộng: nội dung do VOA Learning English làm, được đăng lại khi ghi nguồn. Đoạn trích khoảng 1 phút 17 giây. Truy cập ngày 03/12/2026."
+  },
+  "viDu": {
+    "cau": "Anna says, “Well, Penelope, there’s ____ !”",
+    "dapAn": "our ride"
+  },
+  "dienTu": [
+    {
+      "cau": "Anna says it is the famous DC Ducks, the ____ .",
+      "kyNang": "nghe cụm danh từ"
+    },
+    {
+      "cau": "They will ride on the road and then ____ .",
+      "kyNang": "nghe cụm động từ"
+    },
+    {
+      "cau": "It was created during World War II to carry ____ .",
+      "kyNang": "nghe liệt kê"
+    },
+    {
+      "cau": "Penelope thinks the boy may be ____ .",
+      "kyNang": "nghe cụm danh từ"
+    }
+  ],
+  "tracNghiem": [
+    {
+      "cau": "What are Anna and Penelope doing?",
+      "luaChon": [
+        "They are starting a tour on an unusual vehicle.",
+        "They are riding a city bus to work.",
+        "They are giving a tour to a boy."
+      ],
+      "kyNang": "hiểu ý chính"
+    },
+    {
+      "cau": "What does Anna say about Fun Facts?",
+      "luaChon": [
+        "They are hard to remember.",
+        "They make a tour more fun to listen to.",
+        "They are only for children."
+      ],
+      "kyNang": "nhận ra ý nói lại bằng lời khác"
+    },
+    {
+      "cau": "How many Fun Facts does the boy say he has for the tour?",
+      "luaChon": [
+        "just one",
+        "a few",
+        "a lot"
+      ],
+      "kyNang": "nghe chi tiết"
+    },
+    {
+      "cau": "Why does Anna ask, “Where are his parents?”",
+      "luaChon": [
+        "She cannot see any adult with the boy.",
+        "She wants to give his parents a tip.",
+        "The boy is lost and crying."
+      ],
+      "kyNang": "suy ra lý do"
+    },
+    {
+      "cau": "How does Anna sound at the end?",
+      "luaChon": [
+        "worried that the boy is alone",
+        "happy and excited about the idea",
+        "tired of the long tour"
+      ],
+      "kyNang": "nghe thái độ"
+    }
+  ],
+  "cumTu": [
+    {
+      "cum": "there’s our ride",
+      "nghia": "xe của chúng mình đây rồi"
+    },
+    {
+      "cum": "get aboard",
+      "nghia": "lên xe, lên tàu"
+    },
+    {
+      "cum": "Fun Facts",
+      "nghia": "những điều thú vị (ít người biết)"
+    },
+    {
+      "cum": "tons of",
+      "nghia": "rất nhiều"
+    },
+    {
+      "cum": "ride around the city",
+      "nghia": "đi khắp thành phố"
+    }
+  ]
+}

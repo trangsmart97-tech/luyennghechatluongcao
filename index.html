@@ -117,7 +117,16 @@
   Promise.all([docJson("bai/hanh-trinh.json"), docJson("bai/danh-sach.json"), hoiHoSo])
     .then(function (kq) {
       var ht = kq[0], ds = {}, hs = kq[2], daLam = (hs && hs.daLam) || {};
-      kq[1].forEach(function (b) { ds[b.ma] = b; });
+      // Bài có giờ mở (moLuc) chỉ hiện nút nghe từ giờ đó; trước giờ mở ghi “Mở lúc …” (QĐ-060).
+      var THU = ["Chủ nhật", "thứ Hai", "thứ Ba", "thứ Tư", "thứ Năm", "thứ Sáu", "thứ Bảy"];
+      var choMo = {};
+      kq[1].forEach(function (b) {
+        var t = b.moLuc ? Date.parse(b.moLuc) : 0;
+        if (t && Date.now() < t) {
+          var g = new Date(t + 7 * 3600 * 1000), hai = function (n) { return (n < 10 ? "0" : "") + n; };
+          choMo[b.ma] = "Mở " + g.getUTCHours() + ":" + hai(g.getUTCMinutes()) + " " + THU[g.getUTCDay()] + " " + hai(g.getUTCDate()) + "/" + hai(g.getUTCMonth() + 1);
+        } else ds[b.ma] = b;
+      });
       if (hs) $("chao").textContent = "Chào " + hs.ten + "! Tớ là Kiên. Kết quả các bài nghe của bạn được ghi vào hồ sơ học tập. Tuần nào bạn làm xong cả hai bài sẽ sáng lên trên bản đồ.";
       var bd = $("ban-do"); bd.textContent = "";
       ht.tuan.forEach(function (t) {
@@ -140,7 +149,7 @@
           ten.appendChild(tao("b", "Bài " + (i + 1) + ". " + (co ? co.tieuDe : b.chuDe)));
           ten.appendChild(tao("small", co ? b.chuDe + ", giọng " + co.giong + ", " + co.thoiLuong : "Giọng " + b.giong));
           o.appendChild(ten);
-          o.appendChild(tao("span", co ? (lam ? "Đã làm " + lam.lan + " lần, cao nhất " + lam.diemCao + "/" + lam.toiDa : "Nghe →") : "Chưa mở", "di"));
+          o.appendChild(tao("span", co ? (lam ? "Đã làm " + lam.lan + " lần, cao nhất " + lam.diemCao + "/" + lam.toiDa : "Nghe →") : (choMo[b.ma] || "Chưa mở"), "di"));
           li.appendChild(o);
         });
         var mr = tao("div", null, "mo-rong");

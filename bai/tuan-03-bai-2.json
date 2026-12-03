@@ -1,0 +1,106 @@
+{
+  "ma": "tuan-03-bai-2",
+  "tieuDe": "Wild and Beautiful",
+  "tuan": 3,
+  "bac": "Giữa B1",
+  "giong": "Mỹ",
+  "thoiLuong": "1 phút 23 giây",
+  "moLuc": "2026-12-31T05:15:00+07:00",
+  "media": "media/tuan-03-bai-2.mp3",
+  "nguon": {
+    "ten": "VOA Learning English, America’s National Parks: Rocky Mountain National Park: Wild and Wonderful",
+    "duongDan": "https://learningenglish.voanews.com/a/americas-national-parks-rocky-mountain-colorado/3452043.html",
+    "giayPhep": "Phạm vi công cộng: nội dung do VOA Learning English làm, được đăng lại khi ghi nguồn. Đoạn trích khoảng 1 phút 23 giây. Truy cập ngày 03/12/2026."
+  },
+  "viDu": {
+    "cau": "The Rocky Mountains go from the western United States up to ____ .",
+    "dapAn": "Canada"
+  },
+  "dienTu": [
+    {
+      "cau": "National parks in both countries protect many of ____ .",
+      "kyNang": "nghe cụm danh từ"
+    },
+    {
+      "cau": "In Colorado, Rocky Mountain National Park covers ____ .",
+      "kyNang": "nghe số lượng"
+    },
+    {
+      "cau": "In the spring and summer, wildflowers burst to life and ____ arrive.",
+      "kyNang": "nghe cụm danh từ"
+    },
+    {
+      "cau": "In the fall, the aspen trees turn ____ .",
+      "kyNang": "nghe màu sắc"
+    }
+  ],
+  "tracNghiem": [
+    {
+      "cau": "What is the talk mainly about?",
+      "luaChon": [
+        "how to climb the highest mountain in Canada",
+        "why fewer people visit parks today",
+        "a mountain park and what visitors can see there"
+      ],
+      "kyNang": "hiểu ý chính"
+    },
+    {
+      "cau": "What does the speaker say about Rocky Mountain National Park and Yellowstone?",
+      "luaChon": [
+        "Rocky Mountain is bigger, but fewer people visit it.",
+        "Rocky Mountain is smaller, but nearly as many people visit it.",
+        "The two parks are the same size."
+      ],
+      "kyNang": "nhận ra ý nói lại bằng lời khác"
+    },
+    {
+      "cau": "Who comes to the park?",
+      "luaChon": [
+        "only people who live in Colorado",
+        "people from many different countries",
+        "only scientists who study rocks"
+      ],
+      "kyNang": "nhận ra ý nói lại bằng lời khác"
+    },
+    {
+      "cau": "What does the word “alpine” in the talk mean?",
+      "luaChon": [
+        "high up in the mountains",
+        "near the sea",
+        "very old"
+      ],
+      "kyNang": "đoán nghĩa từ"
+    },
+    {
+      "cau": "What happens to the lakes in the winter?",
+      "luaChon": [
+        "They dry up.",
+        "They get warmer.",
+        "The water turns to ice."
+      ],
+      "kyNang": "nhận ra ý nói lại bằng lời khác"
+    }
+  ],
+  "cumTu": [
+    {
+      "cum": "national park",
+      "nghia": "công viên quốc gia"
+    },
+    {
+      "cum": "mountain peak",
+      "nghia": "đỉnh núi"
+    },
+    {
+      "cum": "square kilometers",
+      "nghia": "ki-lô-mét vuông"
+    },
+    {
+      "cum": "burst to life",
+      "nghia": "bừng nở, bừng sức sống"
+    },
+    {
+      "cum": "freeze over",
+      "nghia": "đóng băng cả mặt (hồ, sông)"
+    }
+  ]
+}

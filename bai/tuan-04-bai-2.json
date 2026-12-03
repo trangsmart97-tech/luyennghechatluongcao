@@ -1,0 +1,106 @@
+{
+  "ma": "tuan-04-bai-2",
+  "tieuDe": "The Lewes Library",
+  "tuan": 4,
+  "bac": "Giữa B1",
+  "giong": "Mỹ",
+  "thoiLuong": "1 phút 8 giây",
+  "moLuc": "2027-01-07T05:15:00+07:00",
+  "media": "media/tuan-04-bai-2.mp3",
+  "nguon": {
+    "ten": "VOA Learning English, Public Libraries Aim to Bring in More Visitors",
+    "duongDan": "https://learningenglish.voanews.com/a/public-libraries-aim-to-bring-in-more-visitors/6764139.html",
+    "giayPhep": "Phạm vi công cộng: nội dung do VOA Learning English làm, được đăng lại khi ghi nguồn. Đoạn trích khoảng 1 phút 8 giây. Truy cập ngày 03/12/2026."
+  },
+  "viDu": {
+    "cau": "The library opened its new building in ____ .",
+    "dapAn": "2016"
+  },
+  "dienTu": [
+    {
+      "cau": "The new building is ____ than the old one.",
+      "kyNang": "nghe tính từ so sánh"
+    },
+    {
+      "cau": "This month, events included movie showings, ____ and Spanish-language discussions.",
+      "kyNang": "nghe liệt kê"
+    },
+    {
+      "cau": "One of the most popular events for children was when ____ brought in several reptiles.",
+      "kyNang": "nghe cụm danh từ"
+    },
+    {
+      "cau": "The library has things like 3-D printers and ____ .",
+      "kyNang": "nghe cụm danh từ"
+    }
+  ],
+  "tracNghiem": [
+    {
+      "cau": "What is the talk mainly about?",
+      "luaChon": [
+        "how libraries help people find jobs",
+        "what a library offers people of different ages",
+        "why many libraries are closing"
+      ],
+      "kyNang": "hiểu ý chính"
+    },
+    {
+      "cau": "What has the new building helped the library do?",
+      "luaChon": [
+        "have more activities for visitors",
+        "sell more books",
+        "close earlier each day"
+      ],
+      "kyNang": "nhận ra ý nói lại bằng lời khác"
+    },
+    {
+      "cau": "Who is the special room for?",
+      "luaChon": [
+        "young children and their parents",
+        "teachers",
+        "teenagers"
+      ],
+      "kyNang": "nghe chi tiết"
+    },
+    {
+      "cau": "What does the mail program do?",
+      "luaChon": [
+        "It sells books to families at a low price.",
+        "It sends young families a book every month.",
+        "It lets children borrow books for a month."
+      ],
+      "kyNang": "nhận ra ý nói lại bằng lời khác"
+    },
+    {
+      "cau": "What is the goal of the program?",
+      "luaChon": [
+        "Children can have lots of books at home.",
+        "Parents can learn to read with their children.",
+        "Children can visit the library more often."
+      ],
+      "kyNang": "nhận ra ý nói lại bằng lời khác"
+    }
+  ],
+  "cumTu": [
+    {
+      "cum": "attract new visitors",
+      "nghia": "thu hút khách mới"
+    },
+    {
+      "cum": "hold an event",
+      "nghia": "tổ chức một sự kiện"
+    },
+    {
+      "cum": "poetry writing workshop",
+      "nghia": "buổi thực hành viết thơ"
+    },
+    {
+      "cum": "a free book",
+      "nghia": "một cuốn sách miễn phí"
+    },
+    {
+      "cum": "book collection",
+      "nghia": "tủ sách, bộ sưu tập sách"
+    }
+  ]
+}
