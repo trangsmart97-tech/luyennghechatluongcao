@@ -57,6 +57,7 @@
   .bai.chua { background: transparent; border-style: dashed; color: var(--chu-nhat); }
   .bai.chua .di { white-space: nowrap; color: var(--chu-nhat); font-weight: 600; }
   .mo-rong, .xh { font-size: 14px; margin-top: 8px; color: var(--chu-nhat); }
+  .nhan-mo-rong { color: #7A4B24; letter-spacing: .03em; }
   .xh b { color: var(--nau); }
   .moc { margin: -4px 0 12px; font-size: 14px; font-weight: 700; color: var(--nau); }
   .moc::before { content: "★ "; color: var(--vang); }
@@ -74,7 +75,7 @@
 <body>
 <header><div class="khung">
   <h1>Luyện nghe chất lượng cao</h1>
-  <p>Hành trình 18 tuần, mỗi tuần 2 bài nghe mới và 3 bài nghe mở rộng.</p>
+  <p>Hành trình 18 tuần, mỗi tuần 2 bài nghe mới và 3 bài nghe ✚ mở rộng tự chọn.</p>
 </div></header>
 
 <main class="khung">
@@ -83,6 +84,8 @@
     <div class="bong" id="chao">Chào bạn! Tớ là Kiên. Mỗi tuần mình cùng nghe 2 bài mới nhé. Bạn bấm vào bài của tuần đang mở để bắt đầu.</div>
   </div>
 
+  <p class="mo-rong" hidden>Tối Chủ nhật: <a id="o-theo-doi" href="#">ô theo dõi tuần và bài tự kiểm CỐT LÕI</a> trên tramtuduy.org.</p>
+
   <h2>Bản đồ hành trình</h2>
   <div class="chu-giai"><span class="g-mo">Tuần đã mở</span><span class="g-xong">Tuần bạn đã làm xong</span><span class="g-khoa">Tuần chưa mở</span></div>
   <ol class="ban-do" id="ban-do"><li>Đang mở bản đồ…</li></ol>
@@ -90,7 +93,7 @@
   <h2>Lịch nghe mỗi ngày</h2>
   <div class="loi-kien">
     <img src="hinh/kien-chi.png" alt="Bạn Kiên chỉ vào lịch" width="64" height="96" style="width:64px">
-    <div class="bong">Mỗi ngày hai cữ: sáng nghe chủ động, tối nghe thả lỏng. Bạn mở lịch bên dưới để biết hôm nay làm gì nhé.</div>
+    <div class="bong">Cữ sáng 5:15 là tự chọn, dành cho bạn nào hợp học buổi sớm. Bạn không nghe sáng sớm thì làm việc của cữ sáng vào lúc khác trong ngày, và nhớ ngủ đủ giấc nhé. Việc có dấu ✚ là mở rộng tự chọn.</div>
   </div>
   <details><summary>Xem lịch nghe từ thứ Hai đến Chủ nhật</summary><div id="lich-ngay"></div></details>
 
@@ -127,6 +130,10 @@
           choMo[b.ma] = "Mở " + g.getUTCHours() + ":" + hai(g.getUTCMinutes()) + " " + THU[g.getUTCDay()] + " " + hai(g.getUTCDate()) + "/" + hai(g.getUTCMonth() + 1);
         } else ds[b.ma] = b;
       });
+      if (hs) {
+        // Ô theo dõi tuần trên tramtuduy.org (QĐ-067): tối Chủ nhật bạn điền ba ô, khoảng 30 giây.
+        var otd = $("o-theo-doi"); otd.href = "https://tramtuduy.org/#/tuan?ma=" + encodeURIComponent(ma); otd.parentNode.hidden = false;
+      }
       if (hs) $("chao").textContent = "Chào " + hs.ten + "! Tớ là Kiên. Kết quả các bài nghe của bạn được ghi vào hồ sơ học tập. Tuần nào bạn làm xong cả hai bài sẽ sáng lên trên bản đồ.";
       var bd = $("ban-do"); bd.textContent = "";
       ht.tuan.forEach(function (t) {
@@ -153,7 +160,8 @@
           li.appendChild(o);
         });
         var mr = tao("div", null, "mo-rong");
-        mr.appendChild(document.createTextNode("Thêm 3 bài nghe mở rộng cùng chủ đề trên "));
+        mr.appendChild(tao("b", "✚ MỞ RỘNG, tự chọn: ", "nhan-mo-rong"));
+        mr.appendChild(document.createTextNode("thêm 3 bài nghe cùng chủ đề trên "));
         var a = tao("a", "VOA Learning English"); a.href = "https://learningenglish.voanews.com/"; a.target = "_blank"; a.rel = "noopener";
         mr.appendChild(a); mr.appendChild(document.createTextNode(" vào thứ Ba, thứ Tư, thứ Bảy."));
         li.appendChild(mr);
@@ -168,8 +176,10 @@
       ht.lichNgay.forEach(function (d) {
         var o = tao("div", null, "ngay");
         o.appendChild(tao("b", d.thu));
-        o.appendChild(tao("p", "Sáng " + d.sang + ": " + d.viecSang));
-        o.appendChild(tao("p", "Tối " + d.toi + ": " + d.viecToi));
+        // Cữ sáng 5:15 là tự chọn (QĐ-062); việc nghe mở rộng mang dấu ✚ (QĐ-065).
+        var dau = function (viec) { return /mở rộng/i.test(viec) ? "✚ " : ""; };
+        o.appendChild(tao("p", "Sáng (" + d.sang.replace(/^Tự chọn:\s*/, "") + ", tự chọn): " + dau(d.viecSang) + d.viecSang));
+        o.appendChild(tao("p", "Tối " + d.toi + ": " + dau(d.viecToi) + d.viecToi));
         o.appendChild(tao("p", "Bạn ghi lại: " + d.ghi));
         lich.appendChild(o);
       });

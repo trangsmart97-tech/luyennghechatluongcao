@@ -489,7 +489,7 @@
  "lichNgay": [
   {
    "thu": "Thứ Hai",
-   "sang": "5:15 đến 5:45",
+   "sang": "Tự chọn: 5:15 đến 5:45",
    "viecSang": "Bài nghe 1 của tuần trên trang nghe: nghe hai lần ở tốc độ 1, điền 4 chỗ trống, làm 5 câu trắc nghiệm, đọc mục “Nhận xét cho bạn”.",
    "toi": "22:10 đến 22:30, sau giờ lớp",
    "viecToi": "Nghe lại bài 1, tắt màn hình, chỉ nghe tiếng.",
@@ -497,7 +497,7 @@
   },
   {
    "thu": "Thứ Ba",
-   "sang": "5:15 đến 5:45",
+   "sang": "Tự chọn: 5:15 đến 5:45",
    "viecSang": "Bài 1 với bản chép lời: đánh dấu chỗ nối âm, nói đuổi theo từng câu, chép chính tả 5 câu.",
    "toi": "20 phút trước khi ngủ",
    "viecToi": "Nghe mở rộng một bài cùng chủ đề trên VOA Learning English, ghi 3 cụm từ.",
@@ -505,7 +505,7 @@
   },
   {
    "thu": "Thứ Tư",
-   "sang": "5:15 đến 5:45",
+   "sang": "Tự chọn: 5:15 đến 5:45",
    "viecSang": "Nghe mở rộng bài thứ hai cùng chủ đề; nói thành tiếng 3 câu tóm tắt bằng tiếng Anh.",
    "toi": "22:10 đến 22:30, sau giờ lớp",
    "viecToi": "Nghe lại bài mở rộng, tắt màn hình.",
@@ -513,7 +513,7 @@
   },
   {
    "thu": "Thứ Năm",
-   "sang": "5:15 đến 5:45",
+   "sang": "Tự chọn: 5:15 đến 5:45",
    "viecSang": "Bài nghe 2 của tuần trên trang nghe, cách làm như thứ Hai.",
    "toi": "20 phút trước khi ngủ",
    "viecToi": "Nghe lại bài 2, tắt màn hình.",
@@ -521,7 +521,7 @@
   },
   {
    "thu": "Thứ Sáu",
-   "sang": "5:15 đến 5:45",
+   "sang": "Tự chọn: 5:15 đến 5:45",
    "viecSang": "Bài 2 với bản chép lời: nối âm, nói đuổi, chép chính tả 5 câu.",
    "toi": "20 phút trước khi ngủ",
    "viecToi": "Nghe lại cả hai bài ở tốc độ 1,25.",
@@ -529,7 +529,7 @@
   },
   {
    "thu": "Thứ Bảy",
-   "sang": "5:15 đến 5:45",
+   "sang": "Tự chọn: 5:15 đến 5:45",
    "viecSang": "Nghe mở rộng một bài có giọng khác với giọng của tuần; ghi 5 cụm từ đáng học.",
    "toi": "20 phút trước khi ngủ",
    "viecToi": "Nghe một truyện hoặc bài nói tiếng Anh bạn thích.",
@@ -537,7 +537,7 @@
   },
   {
    "thu": "Chủ nhật",
-   "sang": "5:15 đến 5:45",
+   "sang": "Tự chọn: 5:15 đến 5:45",
    "viecSang": "Tự kiểm tra: nghe lại hai bài, không nhìn chữ, điền lại 8 chỗ trống, so với lần đầu.",
    "toi": "20 phút trước khi ngủ",
    "viecToi": "Nghe trước một bài thuộc chủ đề của tuần sau.",
