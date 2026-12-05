@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luyện nghe – Trạm Tư Duy</title>
+<link rel="icon" type="image/png" href="https://tramtuduy.org/favicon.png">
+<link rel="stylesheet" href="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.css">
 <style>
   :root {
     --nen: #f6f4ee; --the: #ffffff; --chu: #1f2a37; --chu-nhat: #5b6676;
@@ -14,10 +16,10 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--nen); color: var(--chu);
     font-family: "Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif; font-size: 17px; line-height: 1.55; }
-  header { background: var(--chinh); color: #fff; padding: 18px 16px; }
-  header .trong, main { max-width: 760px; margin: 0 auto; }
-  header a { color: #d6efee; font-size: 14px; text-decoration: none; }
-  header h1 { margin: 6px 0 8px; font-size: 24px; line-height: 1.25; }
+  header:not(.tcc) { background: var(--chinh); color: #fff; padding: 18px 16px; }
+  header:not(.tcc) .trong, main { max-width: 760px; margin: 0 auto; }
+  header:not(.tcc) a { color: #d6efee; font-size: 14px; text-decoration: none; }
+  header:not(.tcc) h1 { margin: 6px 0 8px; font-size: 24px; line-height: 1.25; }
   .nhan { display: flex; flex-wrap: wrap; gap: 8px; }
   .nhan span { background: rgba(255,255,255,.16); border-radius: 999px; padding: 3px 12px; font-size: 14px; }
   main { padding: 16px; }
@@ -70,6 +72,9 @@
 </style>
 </head>
 <body>
+<!-- Thanh công cụ chung của Trạm Tư Duy (tramtuduy.org/thanh-cong-cu/) -->
+<header class="tcc" data-thanh-cong-cu data-dang-o="phong-hoc"></header>
+<script src="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.js"></script>
 <header><div class="trong">
   <a href="index.html">← Danh sách bài nghe</a>
   <h1 id="tieude">Đang mở bài nghe…</h1>
