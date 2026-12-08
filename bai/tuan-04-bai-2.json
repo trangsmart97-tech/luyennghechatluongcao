@@ -51,7 +51,8 @@
         "sell more books",
         "close earlier each day"
       ],
-      "kyNang": "nhận ra ý nói lại bằng lời khác"
+      "kyNang": "nhận ra ý nói lại bằng lời khác",
+      "doiCach": "mot-tu"
     },
     {
       "cau": "Who is the special room for?",
@@ -69,7 +70,8 @@
         "It sends young families a book every month.",
         "It lets children borrow books for a month."
       ],
-      "kyNang": "nhận ra ý nói lại bằng lời khác"
+      "kyNang": "nhận ra ý nói lại bằng lời khác",
+      "doiCach": "ca-cau"
     },
     {
       "cau": "What is the goal of the program?",
@@ -78,7 +80,8 @@
         "Parents can learn to read with their children.",
         "Children can visit the library more often."
       ],
-      "kyNang": "nhận ra ý nói lại bằng lời khác"
+      "kyNang": "nhận ra ý nói lại bằng lời khác",
+      "doiCach": "ca-cau"
     }
   ],
   "cumTu": [

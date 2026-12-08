@@ -51,7 +51,8 @@
         "She has a guidebook with every museum.",
         "She has lived in the city for a long time."
       ],
-      "kyNang": "nhận ra ý nói lại bằng lời khác"
+      "kyNang": "nhận ra ý nói lại bằng lời khác",
+      "doiCach": "mot-tu"
     },
     {
       "cau": "What does Anna say about the museums in the city?",
@@ -60,7 +61,8 @@
         "Every museum is good, and each one is different.",
         "Most of the museums are too small."
       ],
-      "kyNang": "nhận ra ý nói lại bằng lời khác"
+      "kyNang": "nhận ra ý nói lại bằng lời khác",
+      "doiCach": "ca-cau"
     },
     {
       "cau": "How does Anna describe the museum she has visited many times?",
@@ -69,7 +71,8 @@
         "busy and noisy",
         "new and modern"
       ],
-      "kyNang": "nhận ra ý nói lại bằng lời khác"
+      "kyNang": "nhận ra ý nói lại bằng lời khác",
+      "doiCach": "mot-tu"
     },
     {
       "cau": "How does Jean feel about Anna’s ideas?",

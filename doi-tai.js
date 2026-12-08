@@ -26,7 +26,7 @@ var DoiTai = (function () {
     if (/^NG[1-5]$/.test(viec || "")) return viec;
     if (/ý chính/.test(kn)) return "NG3";
     if (/suy ra|đoán nghĩa|thái độ|cảm xúc/.test(kn)) return "NG5";
-    if (/cách nói khác|đổi cách nói/.test(kn)) return "NG4";
+    if (/cách nói khác|đổi cách nói|lời khác|nói lại/.test(kn)) return "NG4";
     if (loai === "dien" && /cụm|động từ|âm cuối/.test(kn)) return "NG2";
     if (/chi tiết|nơi chốn|địa điểm|số|thời gian|giờ|trình tự|màu|liệt kê/.test(kn)) return "NG1";
     return loai === "dien" ? "NG2" : "NG1";
@@ -88,6 +88,7 @@ var DoiTai = (function () {
       var b = t.nThi >= 10 && t.bThi >= 3 && t.coKho && t.nKd > 0 && t.dKd >= 0.7 * t.nKd && t.chacSai <= 0.15 * t.nChac && t.dThi >= 0.7 * t.nThi ? 4
         : t.nThi >= 6 && t.bThi >= 2 && t.dThi >= 0.7 * t.nThi ? 3
         : t.dung >= 0.7 * t.tong ? 2 : 1;
+      if (t.tong < 4 || t.bai < 2) b = 0;   // cô duyệt 08/12: đủ 4 câu từ 2 bài mới xếp bậc ("đang nghe thêm")
       if (v === "NG2" && giaiMa) b = Math.min(b, 2);
       if (v === "NG4" && !t.coCaCau) b = Math.min(b, 3);
       t.bac = b; viec[v] = t;

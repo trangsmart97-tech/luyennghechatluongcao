@@ -821,11 +821,15 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
     if (!kqMay.vaoHoSo && !kqMay.baiMau) h.appendChild(tao("p", "Trang chưa có đường dẫn riêng của bạn. Bạn mở đường dẫn riêng cô gửi cho gia đình rồi làm lại nhé. Đôi tai bạn vẫn được ghi trên máy này.", "ghichu"));
     if (!kqMay.baiMau) {
       var tr = DoiTai.tinh(truocDo), sa = DoiTai.tinh(sauDo), viecBai = Object.keys(theoViec);
-      var chon = viecBai.filter(function (v) { return sa.viec[v] && (!tr.viec[v] || sa.viec[v].bac > tr.viec[v].bac); })
+      var chon = viecBai.filter(function (v) { return sa.viec[v] && sa.viec[v].bac > 0 && (!tr.viec[v] || sa.viec[v].bac > tr.viec[v].bac); })
         .sort(function (a, b) { return theoViec[b].tong - theoViec[a].tong || sa.viec[b].bac - sa.viec[a].bac; })[0];
       var len = !!chon;
-      if (!chon) chon = viecBai.filter(function (v) { return sa.viec[v]; }).sort(function (a, b) { return theoViec[b].tong - theoViec[a].tong; })[0];
-      if (chon) {
+      if (!chon) chon = viecBai.filter(function (v) { return sa.viec[v]; }).sort(function (a, b) { return (sa.viec[b].bac > 0) - (sa.viec[a].bac > 0) || theoViec[b].tong - theoViec[a].tong; })[0];
+      if (chon && !sa.viec[chon].bac) {
+        var t0 = sa.viec[chon];
+        dong(h, "♪", "", DoiTai.VIEC[chon].ten + " (" + DoiTai.VIEC[chon].phu + ") đang nghe thêm",
+          "Mỗi việc cần ít nhất 4 câu, từ 2 bài, thì Kiên mới xếp bậc cho chắc. Bạn đã có " + t0.tong + " câu loại này, từ " + t0.bai + " bài.");
+      } else if (chon) {
         var t = sa.viec[chon], ten = DoiTai.VIEC[chon].ten, bac = DoiTai.BAC[t.bac];
         var dieuKien = t.bac >= 3 ? ", chỉ nghe 2 lượt ở tốc độ gốc, đúng như phòng thi."
           : t.bac === 2 && t.nThi === t.tong ? ", chỉ nghe 2 lượt ở tốc độ gốc."
@@ -843,7 +847,7 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
       }
     }
     var hang = tao("div", null, "hang-nut");
-    if (ma && kqMay.vaoHoSo) { var a = tao("a", "Mở hồ sơ của bạn", "nut-tim"); a.href = "https://tramtuduy.org/hoc-sinh/ho-so/?ma=" + encodeURIComponent(ma); hang.appendChild(a); }
+    if (ma && kqMay.vaoHoSo) { var a = tao("a", "Mở hồ sơ của bạn", "nut-tim"); a.href = "https://tramtuduy.org/hoc-sinh/ho-so/?ma=" + encodeURIComponent(ma) + "&man=nghe"; hang.appendChild(a); }
     if (sai.length) {
       var b = tao("button", "Tự đối chiếu " + sai.length + " chỗ chưa đúng", "nut-vien"); b.type = "button";
       b.addEventListener("click", function () { sai[0].khoi.scrollIntoView({ behavior: "smooth", block: "start" }); var x = sai[0].khoi.querySelector(".doi-chieu input, .doi-chieu button"); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 400); });

@@ -51,7 +51,8 @@
         "Rocky Mountain is smaller, but nearly as many people visit it.",
         "The two parks are the same size."
       ],
-      "kyNang": "nhận ra ý nói lại bằng lời khác"
+      "kyNang": "nhận ra ý nói lại bằng lời khác",
+      "doiCach": "ca-cau"
     },
     {
       "cau": "Who comes to the park?",
@@ -60,7 +61,8 @@
         "people from many different countries",
         "only scientists who study rocks"
       ],
-      "kyNang": "nhận ra ý nói lại bằng lời khác"
+      "kyNang": "nhận ra ý nói lại bằng lời khác",
+      "doiCach": "mot-tu"
     },
     {
       "cau": "What does the word “alpine” in the talk mean?",
@@ -78,7 +80,8 @@
         "They get warmer.",
         "The water turns to ice."
       ],
-      "kyNang": "nhận ra ý nói lại bằng lời khác"
+      "kyNang": "nhận ra ý nói lại bằng lời khác",
+      "doiCach": "ca-cau"
     }
   ],
   "cumTu": [
