@@ -239,7 +239,7 @@ footer.nguon > div { max-width:960px; margin:0 auto; }
 (function () {
   "use strict";
   // Cờ: khi phiên Web đã áp migration ln_doi_tai trên Supabase thật, bật true để đọc phút nghe và tự sửa từ máy chủ.
-  var DOI_TAI_MAY_CHU = false;
+  var DOI_TAI_MAY_CHU = true;
   var $ = function (id) { return document.getElementById(id); };
   function tao(the, chu, lop) { var e = document.createElement(the); if (chu != null) e.textContent = chu; if (lop) e.className = lop; return e; }
   var THU = ["Chủ nhật", "thứ Hai", "thứ Ba", "thứ Tư", "thứ Năm", "thứ Sáu", "thứ Bảy"];
