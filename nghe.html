@@ -549,6 +549,9 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
     var thua = tu.filter(function (w) { return tuDa.indexOf(w) === -1; });
     if (!thua.length && thieu.length) return { loai: "thieu-tu", gan: gan, loi: "Bạn nghe được một phần của cụm từ, còn thiếu một chút." };
     if (!thieu.length && thua.length) return { loai: "thua-tu", gan: gan, loi: "Bạn nghe đúng, nhưng viết thừa: “" + thua.join(" ") + "”." };
+    // Con số khác (78 thành 87, 13 thành 30) là tai nghe nhầm, không phải lỗi chính tả.
+    var conSo = function (s) { return (s.match(/\d+/g) || []).join(" "); };
+    if (conSo(t) !== conSo(d)) return { loai: "nghe-khac", gan: gan, loi: "Con số bạn viết khác con số trong bài. Số rất dễ nghe nhầm, như 78 và 87, 13 và 30." };
     if (kc <= Math.max(1, Math.floor(d.length * 0.2))) return { loai: "chinh-ta", gan: gan, loi: "Bạn nghe đúng, nhưng viết chưa đúng chính tả." };
     return { loai: "nghe-khac", gan: gan, loi: "Chỗ này nhiều bạn cũng vấp: bạn nghe thành một cụm từ khác." };
   }
