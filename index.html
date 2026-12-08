@@ -3,193 +3,466 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luyện nghe chất lượng cao – Trạm Tư Duy</title>
+<title>Luyện nghe – Trạm Tư Duy</title>
+<meta name="description" content="Luyện nghe tiếng Anh của Trạm Tư Duy: mỗi tuần 2 chuyến thám hiểm cho đôi tai, nghe để hiểu, không nghe để đoán.">
 <link rel="icon" type="image/png" href="https://tramtuduy.org/favicon.png">
 <link rel="stylesheet" href="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.css">
-<meta name="description" content="Hành trình 18 tuần luyện nghe tiếng Anh cho lớp luyện thi lớp 6 Trần Đại Nghĩa.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
 <style>
-  :root { --nen: #f6f4ee; --the: #fff; --chu: #1f2a37; --chu-nhat: #5b6676; --chinh: #0f6e6e; --chinh-nhat: #e2f1f0;
-    --vien: #d9d4c7; --tim: #463665; --nau: #5F411E; --vang: #f2b632; --kem: #FFF9F0; }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--nen); color: var(--chu); overflow-x: hidden;
-    font-family: "Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif; font-size: 17px; line-height: 1.55; }
-  header:not(.tcc) { background: var(--chinh); color: #fff; padding: 22px 16px 26px; }
-  .khung { max-width: 860px; margin: 0 auto; padding: 0 16px; }
-  header:not(.tcc) .khung { padding: 0; }
-  h1 { margin: 0 0 4px; font-size: 26px; line-height: 1.25; }
-  header:not(.tcc) p { margin: 0; color: #d6efee; }
-  .loi-kien { display: flex; align-items: flex-end; gap: 10px; margin: 18px 0 6px; }
-  .loi-kien img { width: 96px; height: auto; flex: none; }
-  .bong { position: relative; background: #fff; border: 2px solid var(--tim); border-radius: 16px; padding: 10px 14px;
-    color: var(--chu); font-size: 16px; margin-bottom: 26px; }
-  .bong::before { content: ""; position: absolute; left: -10px; bottom: 14px; border: 8px solid transparent;
-    border-right-color: var(--tim); border-left: 0; }
-  h2 { font-size: 20px; color: var(--tim); margin: 26px 0 10px; }
-  .chu-giai { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--chu-nhat); margin-bottom: 12px; }
-  .chu-giai span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -1px; }
-  .chu-giai .g-mo::before { background: var(--chinh); } .chu-giai .g-xong::before { background: var(--vang); }
-  .chu-giai .g-khoa::before { background: #cfc9bb; }
+/* Màn A "Đôi tai của bạn" (bản phác cô Trang duyệt 08/12/2026): cùng nền đêm sao và ray tuần bên trái như trang "Bài của bạn"
+   (luyende.tramtuduy.org). Bốn khối: lời chào và tiến độ tuần · chuyến thám hiểm đang chờ · điều đôi tai bạn đã làm được · Túi từ.
+   Chỉ khen cách làm (nghe lại, tự sửa, không đoán); không %, không màu đỏ, không xu, không chuỗi ngày.
+   Ba nền tảng: điện thoại 375 · iPad 820/1180 (nơi học chính) · máy tính 1440. */
+:root { --nen:#120d1f; --nen2:#1b1330; --vien:rgba(255,255,255,.12); --kinh:rgba(255,255,255,.045); --chu:#f4eee6; --nhat:#b9aecb;
+  --cat:#d2a06c; --cat-sang:#f0c992; --tim:#2b1c47; --sao:#fff3dc; --tim-nhat:#c9b6f0; --sai:#ffd9b0;
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif; --serif:"Fraunces","Times New Roman",serif;
+  --tcc-h:64px; --ray-rong:88px; }
+@media (max-width:767px) { :root { --tcc-h:60px; } }
+* { box-sizing:border-box; }
+html { background:var(--nen); -webkit-text-size-adjust:100%; }
+body { margin:0; min-height:100vh; color:var(--chu); background:var(--nen); font:17px/1.6 var(--sf); overflow-x:hidden; -webkit-tap-highlight-color:transparent; }
+[hidden] { display:none !important; }
+a { color:var(--cat-sang); }
+h1,h2,h3 { margin:0; line-height:1.25; }
+.serif { font-family:var(--serif); font-weight:500; font-variation-settings:"opsz" 72; letter-spacing:-.01em; }
+header.tcc { position:sticky; top:0; z-index:50; }
+/* Nền đêm: sương tím và những đốm sao đứng yên (không chuyển động) */
+.suong { position:fixed; inset:0; z-index:0; pointer-events:none;
+  background: radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%), radial-gradient(1.5px 1.5px at 78% 9%, #fff9 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 42%, #fff6 50%, transparent 51%), radial-gradient(1px 1px at 33% 71%, #fff5 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 90% 64%, #fff7 50%, transparent 51%), radial-gradient(1px 1px at 48% 88%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 46%, #fff5 50%, transparent 51%), radial-gradient(1.5px 1.5px at 56% 24%, #fff6 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 36%, #fff5 50%, transparent 51%), radial-gradient(1px 1px at 6% 84%, #fff6 50%, transparent 51%),
+    linear-gradient(150deg, rgba(210,160,108,.06), rgba(43,28,71,0) 55%),
+    radial-gradient(1200px 800px at 70% -10%, #2a1c48 0%, var(--nen2) 38%, var(--nen) 75%); }
 
-  /* Bản đồ: một đường đi dọc, mỗi tuần một trạm */
-  ol.ban-do { list-style: none; margin: 0; padding: 0 0 0 30px; position: relative; }
-  ol.ban-do::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 8px; width: 4px; border-radius: 2px;
-    background: repeating-linear-gradient(to bottom, var(--vien) 0 10px, transparent 10px 16px); }
-  .tram { position: relative; background: var(--the); border: 1px solid var(--vien); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
-  .tram::before { content: attr(data-so); position: absolute; left: -32px; top: 12px; width: 26px; height: 26px; border-radius: 50%;
-    background: #cfc9bb; color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
-  .tram.mo::before { background: var(--chinh); } .tram.xong::before { background: var(--vang); color: var(--nau); content: "✓"; }
-  .tram.xong { border-color: var(--vang); box-shadow: 0 0 0 3px #fbe7b5; }
-  .tram.khoa { background: #f1eee6; color: var(--chu-nhat); }
-  .tram-dau { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; align-items: baseline; }
-  .tram-dau strong { font-size: 17px; color: var(--tim); }
-  .tram.khoa .tram-dau strong { color: var(--chu-nhat); }
-  .tram-dau small { color: var(--chu-nhat); font-size: 14px; }
-  .the-nho { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
-  .the-nho span { background: var(--chinh-nhat); color: var(--chinh); border-radius: 999px; padding: 1px 10px; font-size: 13px; }
-  .tram.khoa .the-nho span { background: #e6e1d6; color: var(--chu-nhat); }
-  .bai { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--vien);
-    border-radius: 10px; padding: 8px 12px; margin-top: 6px; color: inherit; text-decoration: none; background: #fff; min-width: 0; }
-  a.bai:hover, a.bai:focus-visible { border-color: var(--chinh); background: var(--chinh-nhat); outline: none; }
-  .bai .ten { min-width: 0; overflow-wrap: anywhere; }
-  .bai .ten b { display: block; font-size: 16px; }
-  .bai .ten small { color: var(--chu-nhat); font-size: 13px; }
-  .bai .di { color: var(--chinh); font-weight: 700; font-size: 14px; text-align: right; }
-  .bai.da-lam .di { color: var(--nau); }
-  .bai.chua { background: transparent; border-style: dashed; color: var(--chu-nhat); }
-  .bai.chua .di { white-space: nowrap; color: var(--chu-nhat); font-weight: 600; }
-  .mo-rong, .xh { font-size: 14px; margin-top: 8px; color: var(--chu-nhat); }
-  .nhan-mo-rong { color: #7A4B24; letter-spacing: .03em; }
-  .xh b { color: var(--nau); }
-  .moc { margin: -4px 0 12px; font-size: 14px; font-weight: 700; color: var(--nau); }
-  .moc::before { content: "★ "; color: var(--vang); }
-  .tet { margin: 0 0 12px; font-size: 14px; color: var(--chu-nhat); font-style: italic; }
-  details { background: var(--the); border: 1px solid var(--vien); border-radius: 14px; padding: 12px 14px; margin-top: 8px; }
-  summary { cursor: pointer; font-weight: 700; color: var(--tim); }
-  .ngay { border-top: 1px solid var(--vien); padding: 10px 0 4px; font-size: 15px; }
-  .ngay:first-of-type { border-top: 0; }
-  .ngay b { color: var(--chinh); }
-  .ngay p { margin: 4px 0; }
-  .loi-tai { color: #b3401f; }
-  footer { color: var(--chu-nhat); font-size: 13px; padding: 24px 0 32px; }
+/* Ray 18 tuần (như "Bài của bạn"): dọc sát mép trái; điện thoại thành dải ngang dưới thanh công cụ */
+body main, body footer { margin-left:var(--ray-rong); }
+.ray { position:fixed; z-index:20; left:0; top:var(--tcc-h); bottom:0; width:var(--ray-rong); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none;
+  padding:12px 0 28px; background:rgba(14,10,25,.86); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-right:1px solid var(--vien); }
+.ray::-webkit-scrollbar { display:none; }
+.ray-dau { margin:0 0 6px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--nhat); text-align:center; font-weight:600; }
+.ray ol { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; align-items:center; gap:7px; }
+.ray li { display:flex; flex-direction:column; align-items:center; }
+.ray-tuan { position:relative; display:grid; place-items:center; width:48px; height:48px; border-radius:50%; border:1.5px solid rgba(255,255,255,.18);
+  background:none; color:var(--chu); font:inherit; font-size:16px; font-weight:600; cursor:pointer; padding:0; }
+.ray-tuan.xong { background:var(--cat); border-color:var(--cat); color:var(--tim); }
+.ray-tuan.nay { width:54px; height:54px; border:3px solid var(--tim-nhat); background:rgba(201,182,240,.14); color:#fff; font-size:18px; box-shadow:0 0 22px rgba(201,182,240,.4); }
+.ray-tuan.nay.xong { background:var(--cat); color:var(--tim); }
+.ray-tuan.khoa { color:rgba(244,238,230,.38); border-color:rgba(255,255,255,.10); font-weight:500; cursor:default; }
+.ray-tuan.dang-xem:not(.nay) { box-shadow:0 0 0 3px rgba(240,201,146,.45); }
+.ray-tuan:focus-visible { outline:3px solid var(--cat-sang); outline-offset:2px; }
+button.ray-tuan:not(.khoa):hover { background:rgba(255,255,255,.08); }
+button.ray-tuan.xong:hover { background:var(--cat-sang); }
+.ray-o-day { margin-top:3px; font-size:10.5px; font-weight:700; color:var(--cat-sang); white-space:nowrap; }
+.ray-moc { width:13px; height:13px; margin:1px 0; transform:rotate(45deg); border-radius:3px; border:2px solid var(--cat-sang); }
+.ray-tet { font-size:10.5px; color:var(--nhat); border:1px dashed rgba(255,255,255,.22); border-radius:99px; padding:1px 8px; white-space:nowrap; }
+@media (max-width:1000px) { :root { --ray-rong:76px; } .ray-tuan { width:44px; height:44px; font-size:15px; } .ray-tuan.nay { width:50px; height:50px; } }
+@media (max-width:700px) {
+  body main, body footer { margin-left:0; }
+  .ray { position:sticky; top:var(--tcc-h); left:auto; bottom:auto; width:auto; padding:8px 12px; overflow-x:auto; overflow-y:hidden;
+    border-right:0; border-bottom:1px solid var(--vien); }
+  .ray-dau, .ray-o-day { display:none; }
+  .ray ol { flex-direction:row; gap:7px; }
+  .ray li { flex:none; }
+  .ray-tet { display:none; }
+}
+
+main { position:relative; z-index:2; padding:26px clamp(16px, 3.4vw, 44px) 24px; }
+.noi { max-width:960px; margin:0 auto; }
+.mat-nho { font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; color:var(--cat-sang); margin:0; }
+.nho { font-size:14.5px; color:var(--nhat); }
+
+/* Khối 1: lời chào */
+.chao { display:grid; grid-template-columns:1fr 220px; gap:24px; align-items:center; }
+.chao h1 { font-size:clamp(34px, 4.6vw, 48px); margin:6px 0 8px; }
+.chao p { margin:0; color:#e7dfef; }
+.chao img { width:220px; height:auto; border-radius:22px; box-shadow:0 18px 40px -16px #000; display:block; }
+.doan { display:flex; gap:6px; margin:16px 0 6px; max-width:420px; }
+.doan i { flex:1; height:9px; border-radius:6px; background:rgba(255,255,255,.11); }
+.doan i.du { background:var(--cat); }
+.doan-chu { font-size:14.5px; color:var(--nhat); }
+.doan-chu b { color:var(--chu); font-weight:600; }
+
+/* Thẻ tối */
+.the-toi { margin-top:26px; border:1px solid var(--vien); background:var(--kinh); border-radius:22px; padding:22px 24px; }
+h2.tieu { font-family:var(--serif); font-weight:500; font-size:26px; }
+.phu { color:var(--nhat); font-size:15px; margin:4px 0 0; }
+
+/* Khối 2: chuyến thám hiểm đang chờ */
+.chuyen { display:grid; grid-template-columns:240px 1fr; gap:24px; align-items:center; margin-top:12px; }
+.anh-chuyen { position:relative; border-radius:20px; overflow:hidden; aspect-ratio:1/1; background:linear-gradient(160deg,#3a2a5e,#1b1330); }
+.anh-chuyen img { width:100%; height:100%; object-fit:cover; display:block; }
+.anh-chuyen .so { position:absolute; right:14px; bottom:2px; font-family:var(--serif); font-size:56px; color:#fff; text-shadow:0 4px 14px #0009; line-height:1.2; }
+.chuyen h3 { font-family:var(--serif); font-weight:500; font-size:clamp(26px, 3vw, 32px); }
+.chuyen .meta { color:var(--nhat); font-size:15px; margin:4px 0 12px; }
+.nhiem-vu { background:rgba(240,201,146,.08); border:1px dashed rgba(240,201,146,.42); border-radius:14px; padding:10px 14px; font-size:15.5px; margin:0 0 16px; }
+.nhiem-vu b { color:var(--cat-sang); font-weight:600; }
+.nut { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 24px; border-radius:16px; border:1.5px solid var(--vien);
+  background:rgba(255,255,255,.06); color:var(--chu); font:inherit; font-size:17px; font-weight:600; text-decoration:none; white-space:nowrap; cursor:pointer; }
+.nut.chinh { background:var(--cat); border-color:var(--cat); color:var(--tim); font-weight:700; min-height:56px; padding:0 28px; font-size:18px; box-shadow:0 0 0 3px rgba(210,160,108,.2); }
+.nut.chinh:hover { background:var(--cat-sang); }
+.nut:not(.chinh):hover { background:rgba(255,255,255,.11); }
+.nut:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible { outline:3px solid var(--sao); outline-offset:3px; }
+.cho-mo { color:var(--cat-sang); font-weight:600; }
+
+/* Các chuyến của một tuần */
+.bai-ds { list-style:none; margin:14px 0 0; padding:0; display:grid; gap:10px; }
+.bai { display:grid; grid-template-columns:46px 1fr auto; gap:14px; align-items:center; padding:12px 14px; border-radius:16px; border:1px solid var(--vien); }
+.bai__so { width:46px; height:46px; border-radius:13px; display:grid; place-items:center; font-weight:700; background:rgba(255,255,255,.07); color:var(--chu); }
+.bai.xong .bai__so { background:var(--cat); color:var(--tim); }
+.bai.khoa { opacity:.62; border-style:dashed; }
+.bai h3 { font-size:17px; font-weight:600; }
+.bai p { margin:0; font-size:14.5px; color:var(--nhat); }
+.bai .nut { min-height:46px; font-size:15.5px; padding:0 18px; }
+.bai__mo { font-size:14.5px; color:var(--cat-sang); text-align:right; }
+.dong-phu { margin:12px 0 0; font-size:15px; color:var(--nhat); }
+.dong-phu b { color:var(--cat-sang); font-weight:600; }
+
+/* Khối 3: điều đôi tai bạn đã làm được */
+.da-lam { display:grid; grid-template-columns:130px 1fr; gap:18px; align-items:end; margin-top:14px; }
+.da-lam > img { width:130px; height:auto; display:block; }
+.sao3 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.sao3 div { border:1px solid var(--vien); border-radius:14px; padding:10px 12px 10px 36px; position:relative; font-size:14.5px; color:var(--nhat); }
+.sao3 div::before { content:"★"; position:absolute; left:12px; top:9px; color:var(--cat-sang); font-size:16px; }
+.sao3 b { display:block; color:var(--chu); font-size:16px; font-weight:600; }
+.ong-noi { display:flex; gap:10px; align-items:center; margin-top:14px; color:var(--cat-sang); font-size:15.5px; }
+.ong-noi img { width:44px; height:44px; flex:none; }
+.trong { color:var(--nhat); font-size:15.5px; margin:0; }
+
+/* Khối 4: Túi từ */
+.tui { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.tui button, .tui span { border:1px solid rgba(240,201,146,.36); background:rgba(240,201,146,.06); color:var(--sao); border-radius:999px; padding:0 16px;
+  min-height:44px; font:inherit; font-size:15.5px; display:inline-flex; align-items:center; gap:6px; }
+.tui button { cursor:pointer; }
+.tui button::before { content:"▶"; font-size:11px; color:var(--cat-sang); }
+.tui button[aria-pressed="true"] { background:rgba(240,201,146,.2); border-color:var(--cat-sang); }
+.tui span.mo { opacity:.4; border-style:dashed; color:var(--nhat); }
+
+/* Lịch nghe mỗi ngày */
+details { margin-top:26px; border:1px solid var(--vien); background:var(--kinh); border-radius:18px; }
+summary { cursor:pointer; font-weight:600; min-height:56px; display:flex; align-items:center; padding:0 22px; list-style:none; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:"+"; margin-left:auto; font-size:24px; font-weight:400; color:var(--cat-sang); }
+details[open] summary::after { content:"−"; }
+.ben-trong { padding:0 22px 18px; }
+.ngay { border-top:1px solid var(--vien); padding:12px 0 6px; font-size:15px; }
+.ngay p { margin:4px 0; color:var(--nhat); }
+.loi-tai { background:rgba(255,190,120,.12); color:var(--sai); border:1px solid rgba(255,190,120,.35); border-radius:14px; padding:14px 16px; }
+footer.nguon { position:relative; z-index:2; color:var(--nhat); font-size:14px; padding:8px clamp(16px, 3.4vw, 44px) 48px; }
+footer.nguon > div { max-width:960px; margin:0 auto; }
+
+@media (max-width:760px) {
+  .chao { grid-template-columns:1fr; gap:14px; }
+  .chao img { width:140px; order:-1; border-radius:18px; }
+  .chuyen, .da-lam, .sao3 { grid-template-columns:1fr; }
+  .anh-chuyen { aspect-ratio:16/10; }
+  .da-lam > img { width:96px; }
+  .the-toi { padding:18px 16px; border-radius:20px; }
+  .bai { grid-template-columns:46px 1fr; }
+  .bai .nut, .bai__mo { grid-column:1 / -1; text-align:left; }
+  .nut.chinh { width:100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto !important; } }
 </style>
 </head>
 <body>
 <!-- Thanh công cụ chung của Trạm Tư Duy (tramtuduy.org/thanh-cong-cu/) -->
 <header class="tcc" data-thanh-cong-cu data-dang-o="phong-hoc"></header>
 <script src="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.js"></script>
-<header><div class="khung">
-  <h1>Luyện nghe chất lượng cao</h1>
-  <p>Hành trình 18 tuần, mỗi tuần 2 bài nghe mới và 3 bài nghe ✚ mở rộng tự chọn.</p>
-</div></header>
+<div class="suong" aria-hidden="true"></div>
 
-<main class="khung">
-  <div class="loi-kien">
-    <img src="hinh/kien-chao.png" alt="Bạn Kiên vẫy tay chào" width="96" height="71">
-    <div class="bong" id="chao">Chào bạn! Tớ là Kiên. Mỗi tuần mình cùng nghe 2 bài mới nhé. Bạn bấm vào bài của tuần đang mở để bắt đầu.</div>
-  </div>
+<nav class="ray" aria-label="18 tuần luyện nghe"><p class="ray-dau">Tuần</p><ol id="ray"></ol></nav>
 
-  <p class="mo-rong" hidden>Tối Chủ nhật: <a id="o-theo-doi" href="#">ô theo dõi tuần và bài tự kiểm CỐT LÕI</a> trên tramtuduy.org.</p>
+<main><div class="noi">
+  <section class="chao" aria-labelledby="chao">
+    <div>
+      <p class="mat-nho" id="nhan-tuan">Luyện nghe · Đôi tai thám hiểm</p>
+      <h1 class="serif" id="chao">Chào bạn!</h1>
+      <p id="chao-loi">Đang mở các chuyến thám hiểm của đôi tai…</p>
+      <div class="doan" id="doan" aria-hidden="true"></div>
+      <div class="doan-chu" id="doan-chu"></div>
+    </div>
+    <img src="hinh/doi-tai-tham-hiem.webp" alt="Bạn Kiên đeo tai nghe đứng trên đỉnh đồi, nghe những làn sóng âm thanh" width="400" height="400">
+  </section>
 
-  <h2>Bản đồ hành trình</h2>
-  <div class="chu-giai"><span class="g-mo">Tuần đã mở</span><span class="g-xong">Tuần bạn đã làm xong</span><span class="g-khoa">Tuần chưa mở</span></div>
-  <ol class="ban-do" id="ban-do"><li>Đang mở bản đồ…</li></ol>
+  <section class="the-toi" id="chuyen-cho" hidden aria-labelledby="chuyen-ten">
+    <p class="mat-nho" id="chuyen-nhan">Chuyến thám hiểm đang chờ</p>
+    <div class="chuyen">
+      <div class="anh-chuyen"><img id="chuyen-anh" src="hinh/kien-chi-duong-340.webp" alt="" width="340" height="340"><span class="so" id="chuyen-so"></span></div>
+      <div>
+        <h3 id="chuyen-ten"></h3>
+        <div class="meta" id="chuyen-meta"></div>
+        <p class="nhiem-vu" id="chuyen-viec" hidden></p>
+        <a class="nut chinh" id="chuyen-nut" href="#">Vào nghe →</a>
+      </div>
+    </div>
+  </section>
 
-  <h2>Lịch nghe mỗi ngày</h2>
-  <div class="loi-kien">
-    <img src="hinh/kien-chi.png" alt="Bạn Kiên chỉ vào lịch" width="64" height="96" style="width:64px">
-    <div class="bong">Cữ sáng 5:15 là tự chọn, dành cho bạn nào hợp học buổi sớm. Bạn không nghe sáng sớm thì làm việc của cữ sáng vào lúc khác trong ngày, và nhớ ngủ đủ giấc nhé. Việc có dấu ✚ là mở rộng tự chọn.</div>
-  </div>
-  <details><summary>Xem lịch nghe từ thứ Hai đến Chủ nhật</summary><div id="lich-ngay"></div></details>
+  <section class="the-toi" id="tuan-xem" aria-labelledby="tuan-xem-td">
+    <h2 class="tieu" id="tuan-xem-td">Các chuyến của tuần này</h2>
+    <p class="phu" id="tuan-xem-ngay"></p>
+    <ol class="bai-ds" id="bai-ds"><li class="nho">Đang mở bài nghe…</li></ol>
+    <p class="dong-phu" id="mo-rong" hidden></p>
+    <p class="dong-phu" id="theo-doi" hidden>Tối Chủ nhật: <a id="o-theo-doi" href="#">ô theo dõi tuần và bài tự kiểm CỐT LÕI</a> trên tramtuduy.org.</p>
+  </section>
 
-  <footer>Bản ghi lấy từ VOA Learning English (learningenglish.voanews.com), phạm vi công cộng. Lịch và chủ đề theo khung chương trình 18 tuần của lớp.</footer>
-</main>
+  <section class="the-toi" aria-labelledby="da-lam-td">
+    <h2 class="tieu" id="da-lam-td">Điều đôi tai bạn đã làm được</h2>
+    <div class="da-lam">
+      <img src="hinh/kien-khen-340.webp" alt="" width="340" height="340">
+      <div>
+        <div class="sao3" id="sao3" hidden></div>
+        <p class="trong" id="sao3-trong">Sau chuyến thám hiểm đầu tiên, Kiên ghi ở đây những điều đôi tai bạn đã làm được: nghe lại, tự sửa, chỉ viết điều mình nghe ra.</p>
+        <div class="ong-noi"><img src="hinh/ong.webp" alt="" width="44" height="44"><span>Ong Vàng: “Chưa nghe ra thì nghe lại. Mỗi lần nghe lại, tai bạn lớn thêm một chút.”</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="the-toi" aria-labelledby="tui-td">
+    <h2 class="tieu" id="tui-td">Túi từ đôi tai bắt được</h2>
+    <p class="phu" id="tui-phu">Mỗi cụm từ bạn bắt trọn được cất vào đây. Bạn chạm vào một cụm là nghe lại đúng câu có cụm ấy.</p>
+    <div class="tui" id="tui"></div>
+  </section>
+
+  <details><summary>Lịch nghe mỗi ngày</summary><div class="ben-trong">
+    <p class="nho">Cữ sáng 5:15 là tự chọn, dành cho bạn hợp học buổi sớm. Bạn không nghe sáng sớm thì làm việc ấy vào lúc khác trong ngày, và ngủ đủ giấc nhé. Việc có dấu ✚ là mở rộng tự chọn.</p>
+    <div id="lich-ngay"></div></div></details>
+</div></main>
+<footer class="nguon"><div>Bản ghi lấy từ VOA Learning English (learningenglish.voanews.com), phạm vi công cộng. Lịch và chủ đề theo khung chương trình 18 tuần của lớp.</div></footer>
 
 <script src="cau-hinh.js"></script>
+<script src="doi-tai.js"></script>
+<script src="gio-mo.js"></script>
 <script>
 (function () {
   "use strict";
+  // Cờ: khi phiên Web đã áp migration ln_doi_tai trên Supabase thật, bật true để đọc phút nghe và tự sửa từ máy chủ.
+  var DOI_TAI_MAY_CHU = false;
   var $ = function (id) { return document.getElementById(id); };
   function tao(the, chu, lop) { var e = document.createElement(the); if (chu != null) e.textContent = chu; if (lop) e.className = lop; return e; }
+  var THU = ["Chủ nhật", "thứ Hai", "thứ Ba", "thứ Tư", "thứ Năm", "thứ Sáu", "thứ Bảy"];
+  var hai = function (n) { return (n < 10 ? "0" : "") + n; };
+  function gioVN(t) { var g = new Date(t + 7 * 3600 * 1000); return { h: g.getUTCHours(), p: g.getUTCMinutes(), thu: g.getUTCDay(), d: g.getUTCDate(), m: g.getUTCMonth() + 1 }; }
+  // Tranh của chuyến (cô Trang 08/12): mỗi chủ đề một ảnh Canva như ảnh thật, bài cùng chủ đề dùng chung. Bài có "tranh" riêng thì dùng tranh ấy.
+  var TRANH_CHU_DE = { "Thông báo ở trường": "thong-bao-truong", "Sở thú và động vật": "so-thu", "Hội chợ khoa học": "hoi-cho-khoa-hoc",
+    "Ngày hội thể thao": "hoi-the-thao", "Bảo tàng": "bao-tang", "Thiên nhiên": "thien-nhien", "Thành phố và giao thông": "thanh-pho",
+    "Thư viện và ngày hội sách": "thu-vien", "Chuyến tham quan": "tham-quan" };
+  function tranhCua(chuDe) { return TRANH_CHU_DE[chuDe] ? "hinh/chu-de/" + TRANH_CHU_DE[chuDe] + ".webp" : "hinh/kien-chi-duong-340.webp"; }
 
   // Mã riêng (?ma=…) cô gửi cho gia đình: nhớ trên máy này để bài nghe ghi vào hồ sơ.
   var ma = new URLSearchParams(location.search).get("ma") || "";
   try { if (/^[0-9a-z]{24,64}$/.test(ma)) localStorage.setItem("luyennghe-ma", ma); else ma = localStorage.getItem("luyennghe-ma") || ""; } catch (e) {}
   if (!/^[0-9a-z]{24,64}$/.test(ma)) ma = "";
-  var hoiHoSo = !ma ? Promise.resolve(null) : fetch(CAU_HINH.supabase + "/rest/v1/rpc/ln_vao", {
-      method: "POST", headers: { "Content-Type": "application/json", apikey: CAU_HINH.khoaCongKhai },
-      body: JSON.stringify({ p_ma: ma }) })
-    .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  function rpc(ham, ts) {
+    return fetch(CAU_HINH.supabase + "/rest/v1/rpc/" + ham, { method: "POST", headers: { "Content-Type": "application/json", apikey: CAU_HINH.khoaCongKhai },
+      body: JSON.stringify(ts) }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  var hoiHoSo = ma ? rpc("ln_vao", { p_ma: ma }) : Promise.resolve(null);
+  var hoiDoiTai = ma && DOI_TAI_MAY_CHU ? rpc("ln_doi_tai", { p_ma: ma }) : Promise.resolve(null);
   var docJson = function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
 
-  Promise.all([docJson("bai/hanh-trinh.json"), docJson("bai/danh-sach.json"), hoiHoSo])
+  // Nghe lại một đoạn bản ghi (Túi từ). Một máy phát dùng chung.
+  var mayTui = null, nutDangPhat = null;
+  function ngheDoan(nut, media, doan) {
+    if (!mayTui) mayTui = new Audio();
+    if (nutDangPhat) nutDangPhat.setAttribute("aria-pressed", "false");
+    if (nutDangPhat === nut && !mayTui.paused) { mayTui.pause(); nutDangPhat = null; return; }
+    nutDangPhat = nut; nut.setAttribute("aria-pressed", "true");
+    var het = doan && doan.length === 2 ? doan[1] : Infinity;
+    var batDau = function () { mayTui.currentTime = doan && doan.length === 2 ? doan[0] : 0; mayTui.play().catch(function () {}); };
+    mayTui.ontimeupdate = function () { if (mayTui.currentTime >= het) { mayTui.pause(); nut.setAttribute("aria-pressed", "false"); } };
+    mayTui.onended = function () { nut.setAttribute("aria-pressed", "false"); };
+    if (mayTui.getAttribute("src") !== media) { mayTui.src = media; mayTui.addEventListener("loadedmetadata", batDau, { once: true }); mayTui.load(); }
+    else batDau();
+  }
+
+  Promise.all([docJson("bai/hanh-trinh.json"), docJson("bai/danh-sach.json"), hoiHoSo, hoiDoiTai])
     .then(function (kq) {
-      var ht = kq[0], ds = {}, hs = kq[2], daLam = (hs && hs.daLam) || {};
-      // Bài có giờ mở (moLuc) chỉ hiện nút nghe từ giờ đó; trước giờ mở ghi “Mở lúc …” (QĐ-060).
-      var THU = ["Chủ nhật", "thứ Hai", "thứ Ba", "thứ Tư", "thứ Năm", "thứ Sáu", "thứ Bảy"];
-      var choMo = {};
+      var ht = kq[0], ds = {}, hs = kq[2], daLam = (hs && hs.daLam) || {}, choMo = {}, mayChu = kq[3];
+      var banGhi = DoiTai.doc(), doiTai = DoiTai.tinh(banGhi);
+      // Bài làm trên máy này cũng tính là đã nghe (khi chưa có mã riêng).
+      banGhi.forEach(function (r) { if (!daLam[r.bai]) daLam[r.bai] = { lan: 0, tuMay: true }; daLam[r.bai].lan = Math.max(daLam[r.bai].lan, r.lan || 1); });
+      // Giờ mở (cô 08/12): khách xem sẵn tuần 1–2; học sinh có mã: tuần 1 mở sẵn, từ tuần 2 đúng giờ khung v2 (gio-mo.js).
       kq[1].forEach(function (b) {
-        var t = b.moLuc ? Date.parse(b.moLuc) : 0;
-        if (t && Date.now() < t) {
-          var g = new Date(t + 7 * 3600 * 1000), hai = function (n) { return (n < 10 ? "0" : "") + n; };
-          choMo[b.ma] = "Mở " + g.getUTCHours() + ":" + hai(g.getUTCMinutes()) + " " + THU[g.getUTCDay()] + " " + hai(g.getUTCDate()) + "/" + hai(g.getUTCMonth() + 1);
-        } else ds[b.ma] = b;
+        var t = GioMo.khoaToi(b, !!ma);
+        if (t) { var g = gioVN(t); choMo[b.ma] = "Mở " + g.h + ":" + hai(g.p) + " " + THU[g.thu] + " " + hai(g.d) + "/" + hai(g.m); }
+        else ds[b.ma] = b;
       });
-      if (hs) {
-        // Ô theo dõi tuần trên tramtuduy.org (QĐ-067): tối Chủ nhật bạn điền ba ô, khoảng 30 giây.
-        var otd = $("o-theo-doi"); otd.href = "https://tramtuduy.org/#/tuan?ma=" + encodeURIComponent(ma); otd.parentNode.hidden = false;
+      var ten = hs && hs.ten ? hs.ten : "";
+      var tinh = ht.tuan.map(function (t) {
+        return { t: t, coBai: t.bai.some(function (b) { return ds[b.ma]; }),
+          xong: t.bai.every(function (b) { return ds[b.ma] && daLam[b.ma]; }),
+          soXong: t.bai.filter(function (b) { return ds[b.ma] && daLam[b.ma]; }).length };
+      });
+      // Tuần này: tuần mở đầu tiên còn bài chưa nghe; nghe hết rồi thì tuần mở gần nhất.
+      var nay = tinh.filter(function (x) { return x.coBai && !x.xong; })[0] ||
+        tinh.filter(function (x) { return x.coBai; }).pop() || tinh[0];
+      var t = nay.t;
+      var soChuyen = function (tuan, i) { return hai((tuan - 1) * 2 + i + 1); };
+
+      // ----- Khối 1: lời chào và tiến độ tuần -----
+      $("nhan-tuan").textContent = "Luyện nghe · Tuần " + t.tuan + " · Đôi tai thám hiểm";
+      $("chao").textContent = ten ? "Chào bạn " + ten + "!" : "Chào bạn!";
+      var conLai = t.bai.filter(function (b) { return ds[b.ma] && !daLam[b.ma]; }).length;
+      $("chao-loi").textContent = "Tuần này đôi tai bạn có " + t.bai.length + " chuyến thám hiểm. " +
+        (nay.xong ? "Bạn đã đi xong cả " + t.bai.length + ". Chuyến mới sẽ mở theo lịch."
+          : nay.soXong ? "Bạn đã đi xong " + nay.soXong + ". " + (conLai ? "Chuyến còn lại đang chờ bạn." : "Chuyến tiếp theo sắp mở.")
+          : conLai ? "Chuyến đầu tiên đang chờ bạn." : "Chuyến đầu tiên sắp mở.");
+      var doan = $("doan"); doan.textContent = "";
+      t.bai.forEach(function (b) { doan.appendChild(tao("i", null, ds[b.ma] && daLam[b.ma] ? "du" : "")); });
+      var phut = mayChu && mayChu.tuan ? ((mayChu.tuan.filter(function (w) { return w.tuan === t.tuan; })[0] || {}).phut || 0)
+        : ((doiTai.tuan[t.tuan] || {}).phut || 0);
+      var dc = $("doan-chu"); dc.textContent = "";
+      dc.appendChild(tao("b", nay.soXong + "/" + t.bai.length + " bài")); dc.appendChild(document.createTextNode(" tuần này · "));
+      dc.appendChild(tao("b", Math.round(phut) + " phút")); dc.appendChild(document.createTextNode(" đã nghe · " + t.tu.slice(0, 5) + " đến " + t.den.slice(0, 5)));
+
+      // ----- Khối 2: chuyến thám hiểm đang chờ -----
+      var cho = null, choI = 0;
+      t.bai.forEach(function (b, i) { if (!cho && ds[b.ma] && !daLam[b.ma]) { cho = b; choI = i; } });
+      var sapMo = null;
+      if (!cho) t.bai.forEach(function (b, i) { if (!sapMo && !ds[b.ma] && choMo[b.ma]) { sapMo = b; choI = i; } });
+      if (!cho && !sapMo) { var sau = tinh[tinh.indexOf(nay) + 1]; if (sau) { sapMo = sau.t.bai[0]; choI = 0; t = sau.t; } }
+      var b0 = cho || sapMo;
+      if (b0) {
+        $("chuyen-cho").hidden = false;
+        var co = ds[b0.ma];
+        $("chuyen-nhan").textContent = cho ? "Chuyến thám hiểm đang chờ" : "Chuyến thám hiểm sắp mở";
+        $("chuyen-so").textContent = soChuyen(t.tuan, choI);
+        $("chuyen-ten").textContent = co ? co.tieuDe : b0.chuDe;
+        $("chuyen-meta").textContent = (co ? b0.chuDe + " · giọng " + co.giong + " · " + co.thoiLuong : "Giọng " + b0.giong) + " · khoảng 15 phút";
+        $("chuyen-anh").src = tranhCua(b0.chuDe); $("chuyen-anh").alt = "Ảnh minh hoạ chủ đề " + b0.chuDe.toLowerCase();
+        var nut = $("chuyen-nut");
+        if (cho) {
+          nut.href = "nghe.html?bai=" + encodeURIComponent(b0.ma);
+          docJson("bai/" + b0.ma + ".json").then(function (bai) {
+            if (bai.tranh) $("chuyen-anh").src = bai.tranh;
+            var nDT = (bai.dienTu || []).length, nTN = (bai.tracNghiem || []).length, v = $("chuyen-viec");
+            v.textContent = ""; v.appendChild(tao("b", "Nhiệm vụ của đôi tai: "));
+            v.appendChild(document.createTextNode("bắt trọn " + nDT + " cụm từ còn thiếu và trả lời " + nTN + " câu về điều bài nói. Nghe hai lượt rồi mới viết."));
+            v.hidden = false;
+          }).catch(function () {});
+        } else {
+          nut.replaceWith(tao("p", choMo[b0.ma] || "Mở theo lịch của lớp", "cho-mo"));
+        }
       }
-      if (hs) $("chao").textContent = "Chào " + hs.ten + "! Tớ là Kiên. Kết quả các bài nghe của bạn được ghi vào hồ sơ học tập. Tuần nào bạn làm xong cả hai bài sẽ sáng lên trên bản đồ.";
-      var bd = $("ban-do"); bd.textContent = "";
-      ht.tuan.forEach(function (t) {
-        var coBai = t.bai.some(function (b) { return ds[b.ma]; });
-        var xong = t.bai.every(function (b) { return ds[b.ma] && daLam[b.ma]; });
-        var li = tao("li", null, "tram " + (xong ? "xong" : coBai ? "mo" : "khoa"));
-        li.dataset.so = t.tuan;
-        var dau = tao("div", null, "tram-dau");
-        dau.appendChild(tao("strong", "Tuần " + t.tuan));
-        dau.appendChild(tao("small", t.tu.slice(0, 5) + " đến " + t.den.slice(0, 5) + (coBai ? "" : ", chưa mở")));
-        li.appendChild(dau);
-        var nho = tao("div", null, "the-nho");
-        [t.bac, t.doDai, t.tang === "Mốc gốc" ? "Mốc xuất phát" : t.tang].forEach(function (x) { nho.appendChild(tao("span", x)); });
-        li.appendChild(nho);
-        t.bai.forEach(function (b, i) {
+
+      // ----- Các chuyến của một tuần (ray chọn tuần) -----
+      var dangXem = nay;
+      function veTuan(x) {
+        dangXem = x;
+        var w = x.t;
+        $("tuan-xem-td").textContent = x === nay ? "Các chuyến của tuần " + w.tuan : "Tuần " + w.tuan;
+        $("tuan-xem-ngay").textContent = w.tu.slice(0, 5) + " đến " + w.den.slice(0, 5) + " · bản ghi " + w.doDai + " · Kiến thức xã hội " + w.xh.ma + ": " + w.xh.ten +
+          (w.moc ? " · ◇ " + w.moc.ten + " ngày " + w.moc.ngay : "");
+        var dsb = $("bai-ds"); dsb.textContent = "";
+        w.bai.forEach(function (b, i) {
           var co = ds[b.ma], lam = daLam[b.ma];
-          var o = tao(co ? "a" : "div", null, "bai" + (lam ? " da-lam" : "") + (co ? "" : " chua"));
-          if (co) o.href = "nghe.html?bai=" + encodeURIComponent(b.ma);
-          var ten = tao("div", null, "ten");
-          ten.appendChild(tao("b", "Bài " + (i + 1) + ". " + (co ? co.tieuDe : b.chuDe)));
-          ten.appendChild(tao("small", co ? b.chuDe + ", giọng " + co.giong + ", " + co.thoiLuong : "Giọng " + b.giong));
-          o.appendChild(ten);
-          o.appendChild(tao("span", co ? (lam ? "Đã làm " + lam.lan + " lần, cao nhất " + lam.diemCao + "/" + lam.toiDa : "Nghe →") : (choMo[b.ma] || "Chưa mở"), "di"));
+          var li = tao("li", null, "bai" + (lam && co ? " xong" : "") + (co ? "" : " khoa"));
+          li.appendChild(tao("span", lam && co ? "✓" : soChuyen(w.tuan, i), "bai__so"));
+          var o = tao("div");
+          o.appendChild(tao("h3", co ? co.tieuDe : b.chuDe));
+          o.appendChild(tao("p", co ? b.chuDe + " · giọng " + co.giong + " · " + co.thoiLuong +
+            (lam && !lam.tuMay ? " · đã nghe " + lam.lan + " lần" : lam ? " · đã nghe" : "") : "Giọng " + b.giong));
           li.appendChild(o);
+          if (co) { var a = tao("a", lam ? "Nghe lại" : "Vào nghe →", "nut" + (lam ? "" : " chinh")); a.href = "nghe.html?bai=" + encodeURIComponent(b.ma); li.appendChild(a); }
+          else li.appendChild(tao("span", choMo[b.ma] || "Chưa mở", "bai__mo"));
+          dsb.appendChild(li);
         });
-        var mr = tao("div", null, "mo-rong");
-        mr.appendChild(tao("b", "✚ MỞ RỘNG, tự chọn: ", "nhan-mo-rong"));
+        var mr = $("mo-rong"); mr.textContent = "";
+        mr.appendChild(tao("b", "✚ Mở rộng, tự chọn: "));
         mr.appendChild(document.createTextNode("thêm 3 bài nghe cùng chủ đề trên "));
-        var a = tao("a", "VOA Learning English"); a.href = "https://learningenglish.voanews.com/"; a.target = "_blank"; a.rel = "noopener";
-        mr.appendChild(a); mr.appendChild(document.createTextNode(" vào thứ Ba, thứ Tư, thứ Bảy."));
-        li.appendChild(mr);
-        var xh = tao("div", null, "xh");
-        xh.appendChild(tao("b", "Kiến thức xã hội " + t.xh.ma + ": ")); xh.appendChild(document.createTextNode(t.xh.ten));
-        li.appendChild(xh);
-        bd.appendChild(li);
-        if (t.moc) bd.appendChild(tao("li", t.moc.ten + " ngày " + t.moc.ngay, "moc"));
-        if (t.nghiTetSau) bd.appendChild(tao("li", "Nghỉ Tết từ " + ht.nghiTet + ". Bạn nghe lại các bài cũ cho tai khỏi quên nhé.", "tet"));
+        var av = tao("a", "VOA Learning English"); av.href = "https://learningenglish.voanews.com/"; av.target = "_blank"; av.rel = "noopener";
+        mr.appendChild(av); mr.appendChild(document.createTextNode(" vào thứ Ba, thứ Tư, thứ Bảy."));
+        if (w.nghiTetSau) mr.appendChild(document.createTextNode(" Nghỉ Tết từ " + ht.nghiTet + ": bạn nghe lại các bài cũ cho tai khỏi quên nhé."));
+        mr.hidden = false;
+        document.querySelectorAll(".ray-tuan").forEach(function (n) { n.classList.toggle("dang-xem", n.dataset.tuan === String(w.tuan)); });
+      }
+      veTuan(nay);
+      // Ô theo dõi tuần chỉ hiện tối Chủ nhật (QĐ-067)
+      var g = gioVN(Date.now());
+      if (hs && g.thu === 0 && g.h >= 17) { $("o-theo-doi").href = "https://tramtuduy.org/#/tuan?ma=" + encodeURIComponent(ma); $("theo-doi").hidden = false; }
+
+      // ----- Ray 18 tuần -----
+      var ray = $("ray");
+      tinh.forEach(function (x) {
+        var li = tao("li");
+        var mo = x.coBai;
+        var n = tao(mo ? "button" : "span", String(x.t.tuan), "ray-tuan" + (x.xong ? " xong" : "") + (x === nay ? " nay" : "") + (mo ? "" : " khoa"));
+        n.dataset.tuan = x.t.tuan;
+        n.title = "Tuần " + x.t.tuan + " · " + x.t.tu.slice(0, 5) + " đến " + x.t.den.slice(0, 5) + (x.xong ? " · đã nghe xong" : mo ? "" : " · chưa mở");
+        if (mo) {
+          n.type = "button";
+          n.setAttribute("aria-label", "Tuần " + x.t.tuan + (x.xong ? ", đã nghe xong" : "") + (x === nay ? ", bạn ở đây" : ""));
+          n.addEventListener("click", function () { veTuan(x); $("tuan-xem").scrollIntoView({ behavior: "smooth", block: "start" }); });
+        }
+        if (x === nay) n.setAttribute("aria-current", "step");
+        li.appendChild(n);
+        if (x === nay) li.appendChild(tao("span", "Bạn ở đây", "ray-o-day"));
+        ray.appendChild(li);
+        if (x.t.moc) { var m = tao("li"); var d = tao("span", null, "ray-moc"); d.title = x.t.moc.ten + " ngày " + x.t.moc.ngay; m.appendChild(d); ray.appendChild(m); }
+        if (x.t.nghiTetSau) ray.appendChild(tao("li")).appendChild(tao("span", "Tết", "ray-tet"));
       });
+      var nNay = ray.querySelector(".nay");
+      if (nNay && window.matchMedia("(max-width:700px)").matches) ray.parentNode.scrollLeft = Math.max(0, nNay.offsetLeft - 60);
+
+      // ----- Khối 3: điều đôi tai bạn đã làm được (chỉ khen cách làm) -----
+      var sao = [], tuSua = 0, viDuSua = null, cum = 0, nChac = 0, dChac = 0, baiDu2 = 0;
+      banGhi.forEach(function (r) {
+        if ((r.lanNghe || 0) >= 2) baiDu2 += 1;
+        r.cau.forEach(function (c) {
+          if (c.tuSua) { tuSua += 1; viDuSua = { r: r, c: c }; }
+          if (c.chac === "chac" && r.lan === 1) { nChac += 1; if (c.dung) dChac += 1; }
+        });
+      });
+      if (mayChu && mayChu.tuSua > tuSua) tuSua = mayChu.tuSua;
+      var tui = DoiTai.tuiTu(banGhi); cum = tui.length;
+      if (tuSua) sao.push(["Tự sửa được " + tuSua + " chỗ", viDuSua && viDuSua.c.viet
+        ? "Bài " + viDuSua.r.tieuDe + ": bạn nghe lại đoạn ấy rồi viết đúng “" + viDuSua.c.viet + "”." : "Bạn nghe lại đúng đoạn khó rồi tự viết lại cho đúng."]);
+      if (baiDu2) sao.push(["Nghe đủ 2 lượt rồi mới viết", baiDu2 > 1 ? "Ở cả " + baiDu2 + " lần nghe. Người nghe giỏi cũng làm đúng như vậy." : "Người nghe giỏi cũng làm đúng như vậy."]);
+      if (cum) sao.push(["Bắt được " + cum + " cụm từ", "Đã cất vào Túi từ của bạn ở bên dưới."]);
+      if (nChac >= 3 && dChac >= 0.85 * nChac) sao.push(["Đoán ít, nghe nhiều", "Bạn bấm “Chắc” " + nChac + " câu, đúng " + (dChac === nChac ? "cả " + dChac : dChac) + "."]);
+      else if (nChac) sao.push(["Tự hỏi mình chắc đến đâu", "Bạn chạm “Chắc · Hơi chắc · Đoán” sau mỗi câu: tai biết mình đã nghe ra hay chưa."]);
+      if (sao.length) {
+        var s3 = $("sao3"); s3.textContent = "";
+        sao.slice(0, 4).forEach(function (x) { var d = tao("div"); d.appendChild(tao("b", x[0])); d.appendChild(document.createTextNode(x[1])); s3.appendChild(d); });
+        s3.hidden = false; $("sao3-trong").hidden = true;
+      }
+
+      // ----- Khối 4: Túi từ -----
+      var tuiO = $("tui"); tuiO.textContent = "";
+      tui.forEach(function (x) {
+        var b = tao("button", x.cum); b.type = "button"; b.setAttribute("aria-pressed", "false");
+        b.title = "Nghe lại câu có cụm này · " + (x.tieuDe || "");
+        if (x.media) b.addEventListener("click", function () { ngheDoan(b, x.media, x.doan); });
+        tuiO.appendChild(b);
+      });
+      // Ô mờ: số chỗ trống còn chờ bạn bắt ở các chuyến chưa đi của tuần này.
+      var choBai = nay.t.bai.filter(function (b) { return ds[b.ma] && !daLam[b.ma]; });
+      Promise.all(choBai.map(function (b) { return docJson("bai/" + b.ma + ".json").catch(function () { return {}; }); })).then(function (dsBai) {
+        var n = dsBai.reduce(function (s, x) { return s + (x.dienTu || []).length; }, 0);
+        for (var i = 0; i < n; i++) { var m = tao("span", "· · ·", "mo"); m.setAttribute("aria-hidden", "true"); tuiO.appendChild(m); }
+        $("tui-phu").textContent = tui.length
+          ? "Bạn chạm vào một cụm từ là nghe lại đúng câu có cụm ấy." + (n ? " Ô mờ là cụm còn chờ bạn bắt ở chuyến tuần này." : "")
+          : "Mỗi cụm từ bạn bắt trọn sẽ được cất vào đây, chạm vào là nghe lại đúng câu ấy." + (n ? " Ô mờ là " + n + " cụm đang chờ bạn ở chuyến tuần này." : "");
+      });
+
+      // ----- Lịch nghe mỗi ngày -----
       var lich = $("lich-ngay");
       ht.lichNgay.forEach(function (d) {
         var o = tao("div", null, "ngay");
         o.appendChild(tao("b", d.thu));
         // Cữ sáng 5:15 là tự chọn (QĐ-062); việc nghe mở rộng mang dấu ✚ (QĐ-065).
         var dau = function (viec) { return /mở rộng/i.test(viec) ? "✚ " : ""; };
-        o.appendChild(tao("p", "Sáng (" + d.sang.replace(/^Tự chọn:\s*/, "") + ", tự chọn): " + dau(d.viecSang) + d.viecSang));
-        o.appendChild(tao("p", "Tối " + d.toi + ": " + dau(d.viecToi) + d.viecToi));
+        var doiTen = function (s) { return String(s).replace("“Nhận xét cho bạn”", "“Đôi tai bạn hôm nay”"); };
+        o.appendChild(tao("p", "Sáng (" + d.sang.replace(/^Tự chọn:\s*/, "") + ", tự chọn): " + dau(d.viecSang) + doiTen(d.viecSang)));
+        o.appendChild(tao("p", "Tối " + d.toi + ": " + dau(d.viecToi) + doiTen(d.viecToi)));
         o.appendChild(tao("p", "Bạn ghi lại: " + d.ghi));
         lich.appendChild(o);
       });
     })
-    .catch(function () { var bd = $("ban-do"); bd.textContent = ""; bd.appendChild(tao("li", "Chưa mở được bản đồ. Bạn tải lại trang, nếu vẫn chưa được thì báo cô giúp nhé.", "loi-tai")); });
+    .catch(function () { var b = $("bai-ds"); b.textContent = ""; b.appendChild(tao("li", "Chưa mở được danh sách bài. Bạn tải lại trang, nếu vẫn chưa được thì báo cô giúp nhé.", "loi-tai")); });
 })();
 </script>
 </body>

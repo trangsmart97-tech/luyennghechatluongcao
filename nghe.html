@@ -6,145 +6,262 @@
 <title>Luyện nghe – Trạm Tư Duy</title>
 <link rel="icon" type="image/png" href="https://tramtuduy.org/favicon.png">
 <link rel="stylesheet" href="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
 <style>
-  :root {
-    --nen: #f6f4ee; --the: #ffffff; --chu: #1f2a37; --chu-nhat: #5b6676;
-    --chinh: #0f6e6e; --chinh-nhat: #e2f1f0; --vien: #d9d4c7;
-    --dung: #1c7c3c; --dung-nen: #e6f4ea; --sai: #b3401f; --sai-nen: #fbeae4;
-    --vang: #f2b632;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--nen); color: var(--chu);
-    font-family: "Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif; font-size: 17px; line-height: 1.55; }
-  header:not(.tcc) { background: var(--chinh); color: #fff; padding: 18px 16px; }
-  header:not(.tcc) .trong, main { max-width: 760px; margin: 0 auto; }
-  header:not(.tcc) a { color: #d6efee; font-size: 14px; text-decoration: none; }
-  header:not(.tcc) h1 { margin: 6px 0 8px; font-size: 24px; line-height: 1.25; }
-  .nhan { display: flex; flex-wrap: wrap; gap: 8px; }
-  .nhan span { background: rgba(255,255,255,.16); border-radius: 999px; padding: 3px 12px; font-size: 14px; }
-  main { padding: 16px; }
-  section { background: var(--the); border: 1px solid var(--vien); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-  h2 { margin: 0 0 10px; font-size: 19px; color: var(--chinh); }
-  .ghichu { color: var(--chu-nhat); font-size: 15px; margin: 0 0 12px; }
-  video, audio { width: 100%; border-radius: 10px; background: #000; }
-  audio { background: transparent; }
-  .tocdo { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-  .tocdo button { border: 2px solid var(--chinh); background: #fff; color: var(--chinh);
-    border-radius: 10px; padding: 8px 16px; font-size: 16px; font-weight: 600; cursor: pointer; min-width: 64px; }
-  .tocdo button[aria-pressed="true"] { background: var(--chinh); color: #fff; }
-  .tocdo button:disabled { border-color: var(--vien); color: #a7a295; cursor: not-allowed; }
-  .dem { margin-top: 10px; font-size: 15px; background: var(--chinh-nhat); border-radius: 10px; padding: 8px 12px; }
-  .canhbao { background: #fff6dc; border: 1px solid var(--vang); border-radius: 10px; padding: 10px 12px; font-size: 15px; margin-bottom: 12px; }
-  ol.cau { margin: 0; padding-left: 0; list-style: none; counter-reset: c; }
-  ol.cau > li { counter-increment: c; padding: 14px 0; border-top: 1px dashed var(--vien); }
-  ol.cau > li:first-child { border-top: 0; padding-top: 4px; }
-  ol.cau > li::before { content: "Question " counter(c) "."; font-weight: 700; color: var(--chinh); display: block; margin-bottom: 4px; }
-  input[type="text"] { font: inherit; border: 0; border-bottom: 2px solid var(--chinh); background: var(--chinh-nhat);
-    padding: 2px 8px; min-width: 150px; max-width: 100%; border-radius: 6px 6px 0 0; }
-  input[type="text"]:focus { outline: 3px solid var(--vang); }
-  .vidu { background: var(--chinh-nhat); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; font-size: 16px; }
-  label.chon { display: block; border: 2px solid var(--vien); border-radius: 10px; padding: 8px 12px; margin-top: 8px; cursor: pointer; }
-  label.chon:has(input:checked) { border-color: var(--chinh); background: var(--chinh-nhat); }
-  label.chon input { margin-right: 8px; transform: scale(1.2); }
-  .nut { display: block; width: 100%; border: 0; border-radius: 12px; background: var(--chinh); color: #fff;
-    font: inherit; font-weight: 700; padding: 14px; cursor: pointer; }
-  .nut:disabled { background: #a7a295; cursor: not-allowed; }
-  .ketqua { font-size: 15px; margin-top: 8px; border-radius: 8px; padding: 8px 10px; }
-  .ketqua.dung { background: var(--dung-nen); color: var(--dung); }
-  .ketqua.sai { background: var(--sai-nen); color: var(--sai); }
-  .diem { font-size: 22px; font-weight: 700; color: var(--chinh); margin: 0 0 6px; }
-  .chep { white-space: pre-wrap; background: #fbfaf6; border-left: 4px solid var(--chinh); padding: 12px 14px; border-radius: 0 10px 10px 0; }
-  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 16px; }
-  td { border-top: 1px solid var(--vien); padding: 6px 4px; vertical-align: top; }
-  td:first-child { font-weight: 600; width: 45%; }
-  footer { max-width: 760px; margin: 0 auto; padding: 0 16px 32px; color: var(--chu-nhat); font-size: 14px; }
-  footer a { color: var(--chinh); }
-  .nx h3 { margin: 16px 0 6px; font-size: 17px; }
-  .nx h3.tot { color: var(--dung); } .nx h3.sua { color: var(--sai); } .nx h3.tiep { color: var(--chinh); }
-  .nx ul { margin: 0; padding-left: 22px; } .nx li { margin: 4px 0; }
-  .nut-phu { border: 2px solid var(--chinh); background: #fff; color: var(--chinh); border-radius: 10px;
-    padding: 6px 12px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px; }
-  .ketqua b { display: block; margin-bottom: 2px; }
-  .loi-kien { display: flex; align-items: flex-end; gap: 10px; margin: 0 0 14px; }
-  .loi-kien img { width: 72px; height: auto; flex: none; }
-  .loi-kien p { position: relative; margin: 0 0 18px; background: #fff; border: 2px solid #463665; border-radius: 14px; padding: 8px 12px; font-size: 15px; }
-  [hidden] { display: none !important; }
+/* Màn B (trong lúc nghe) và màn C (ngay sau khi nộp), bản phác cô Trang duyệt 08/12/2026.
+   B: nền sáng, gọn; khi tiếng đang phát chỉ có máy nghe, câu hỏi, ô viết. Sóng âm chia đoạn; hai lượt nghe; Kiên chỉ hiện ở
+      khoảng nghỉ giữa hai lượt; ô nháp; mỗi câu một chạm "Chắc · Hơi chắc · Đoán".
+   C: ba khối (đúng bao nhiêu · tai bắt tốt gì · còn trượt ở đâu, kèm nút nghe lại đúng đoạn) và khối "Bài này đã ghi vào hồ sơ"
+      theo khuôn Soi lại, dùng thang bốn bậc Tai tò mò · Tai kiên nhẫn · Tai thính · Tai thám hiểm. Không %, không màu đỏ.
+   Giữ nguyên: chấm trên máy chủ, giờ mở (moLuc, nay theo gio-mo.js), hai lần nghe mới nộp, tự đối chiếu, gửi phút học (GUI_PHUT). */
+:root { --tim:#2b1c47; --tim-vua:#463665; --tim-nhat:#c9b6f0; --chu-phu:#6b6078; --nhat:#8a8096; --kem:#F7F3EE; --nen:#FBF8F4; --vien:#E6DFD6;
+  --cat:#d2a06c; --cat-sang:#f0c992; --nau:#7A4B24; --mat-nen:#FBEBD5; --la:#2F6B4F; --la-nen:#EAF4EE; --song:#D9CFEA;
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif; --serif:"Fraunces","Times New Roman",serif; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--nen); color:var(--tim); font:17px/1.6 var(--sf); overflow-x:hidden; -webkit-tap-highlight-color:transparent; }
+[hidden] { display:none !important; }
+a { color:var(--tim); }
+h1,h2,h3 { margin:0; line-height:1.25; }
+.serif { font-family:var(--serif); font-weight:500; font-variation-settings:"opsz" 72; letter-spacing:-.01em; }
+.khung { max-width:860px; margin:0 auto; padding:0 20px; }
+button { font:inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline:3px solid var(--cat); outline-offset:2px; }
+
+.dau { padding:20px 0 6px; }
+.ve { display:inline-flex; align-items:center; min-height:48px; padding:0 18px; border-radius:999px; border:1.5px solid var(--vien); background:#fff;
+  font-weight:600; font-size:15.5px; text-decoration:none; color:var(--tim); }
+.ve:hover { border-color:var(--tim); }
+.mat-nho { margin:16px 0 0; font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; color:var(--nau); }
+.dau h1 { font-size:clamp(30px, 4.2vw, 40px); margin:4px 0 2px; }
+.meta { color:var(--chu-phu); font-size:15px; margin:0; }
+
+/* Đường bốn bước */
+.duong-buoc { list-style:none; display:flex; margin:20px 0 16px; padding:0; }
+.duong-buoc li { flex:1; text-align:center; font-size:13.5px; color:var(--nhat); position:relative; padding-top:32px; line-height:1.3; }
+.duong-buoc li::before { content:attr(data-s); position:absolute; top:0; left:50%; transform:translateX(-50%); width:28px; height:28px; border-radius:50%;
+  background:#EDE8F3; color:var(--chu-phu); display:grid; place-items:center; font-weight:700; font-size:13px; z-index:1; }
+.duong-buoc li::after { content:""; position:absolute; top:13px; left:-50%; width:100%; height:2px; background:#E3DCEB; }
+.duong-buoc li:first-child::after { display:none; }
+.duong-buoc li.qua::before { content:"✓"; background:var(--cat); color:var(--tim); }
+.duong-buoc li.qua::after, .duong-buoc li.dang::after { background:var(--cat); }
+.duong-buoc li.dang { color:var(--tim); font-weight:700; }
+.duong-buoc li.dang::before { background:var(--tim); color:#fff; box-shadow:0 0 0 5px rgba(43,28,71,.13); }
+
+main.khung { padding-bottom:12px; }
+#khung-nghe, #ket-qua, .phan { scroll-margin-top:84px; }
+.canhbao { background:var(--mat-nen); border:1px solid var(--cat); border-radius:14px; padding:12px 16px; font-size:15.5px; margin:12px 0; }
+
+/* Máy nghe: nút phát, sóng âm chia đoạn, hai lượt */
+.may { background:#fff; border:1px solid var(--vien); border-radius:22px; padding:18px 20px; }
+.may-hang { display:grid; grid-template-columns:72px minmax(0,1fr); gap:16px; align-items:center; }
+.phat { width:72px; height:72px; border-radius:50%; background:var(--tim); color:#fff; border:0; display:grid; place-items:center; font-size:26px; cursor:pointer; }
+.phat:hover { background:var(--tim-vua); }
+.phat:disabled { background:#CFC8D8; cursor:not-allowed; }
+.phat svg { width:28px; height:28px; fill:currentColor; }
+.song { display:flex; align-items:center; gap:3px; height:56px; }
+.song i { flex:1; min-width:0; border-radius:3px; background:var(--song); transition:background .2s; }
+.song i.da { background:var(--tim); }
+.song i.chon { background:var(--cat); }
+.song i.cat { margin-left:7px; }
+.song.cham-duoc { cursor:pointer; }
+.doan-ghi { display:flex; font-size:13px; color:var(--nhat); margin-top:2px; }
+.doan-ghi span { flex:1; }
+.doan-ghi span.dang { color:var(--tim); font-weight:700; }
+.gio { font-size:13px; color:var(--nhat); font-variant-numeric:tabular-nums; text-align:right; margin-top:-2px; }
+.luot { display:flex; gap:10px 16px; align-items:center; margin-top:12px; font-size:15px; flex-wrap:wrap; }
+.luot > span { display:inline-flex; align-items:center; gap:7px; }
+.luot i { width:18px; height:18px; border-radius:50%; border:2px solid var(--tim); display:inline-block; }
+.luot i.du { background:var(--cat); border-color:var(--cat); }
+.luot .cho { color:var(--nhat); }
+.tocdo { display:inline-flex; gap:6px; align-items:center; }
+.tocdo button { min-height:44px; min-width:58px; padding:0 12px; border-radius:999px; border:1.5px solid var(--vien); background:#fff; color:var(--tim); cursor:pointer; font-size:15px; }
+.tocdo button[aria-pressed="true"] { background:var(--tim); color:#fff; border-color:var(--tim); }
+.loi-dan { margin:12px 0 0; font-size:15.5px; color:var(--chu-phu); }
+.giua-luot { display:grid; grid-template-columns:64px 1fr; gap:12px; align-items:center; margin-top:14px; background:var(--kem); border-radius:16px; padding:10px 14px; font-size:15.5px; }
+.giua-luot img { width:64px; height:auto; display:block; }
+.nhap { margin-top:12px; }
+.nhap label { display:block; font-size:14px; color:var(--chu-phu); margin-bottom:4px; }
+.nhap textarea { width:100%; min-height:64px; border:1.5px dashed #cbbfd9; border-radius:14px; padding:10px 14px; background:#fff; color:var(--tim);
+  font:inherit; font-size:16px; resize:vertical; }
+
+/* Câu hỏi */
+.phan { margin-top:22px; }
+.phan h2 { font-family:var(--serif); font-weight:500; font-size:24px; }
+.ghichu { color:var(--chu-phu); font-size:15px; margin:2px 0 0; }
+.vidu { background:var(--kem); border-radius:14px; padding:10px 14px; margin-top:12px; font-size:16px; }
+.cau { background:#fff; border:1px solid var(--vien); border-radius:18px; padding:14px 18px; margin-top:12px; scroll-margin-top:90px; }
+.cau > p { margin:0 0 6px; }
+.cau .so { font-weight:700; margin-right:4px; }
+.cau input[type="text"] { font:inherit; color:var(--tim); font-weight:600; border:0; border-bottom:2px solid var(--tim); background:transparent;
+  min-height:44px; padding:4px 6px; width:auto; max-width:100%; border-radius:0; }
+.cau input[type="text"]:read-only { border-bottom-color:var(--vien); }
+label.chon { display:flex; align-items:center; gap:10px; min-height:50px; border-radius:14px; padding:8px 14px; margin-top:8px; cursor:pointer; border:1.5px solid var(--vien); }
+label.chon:has(input:checked) { border-color:var(--tim); background:#F4F0F9; }
+label.chon input { width:20px; height:20px; flex:none; margin:0; accent-color:var(--tim); }
+.chac { display:flex; gap:8px; align-items:center; margin-top:10px; font-size:14px; color:var(--chu-phu); flex-wrap:wrap; }
+.chac button { min-height:44px; padding:0 16px; border-radius:999px; border:1.5px solid var(--vien); background:#fff; font-size:15px; color:var(--tim); cursor:pointer; }
+.chac button[aria-pressed="true"] { background:var(--tim); color:#fff; border-color:var(--tim); }
+.chac button:disabled { cursor:default; }
+.chac button:disabled:not([aria-pressed="true"]) { opacity:.45; }
+.nop-khung { margin-top:18px; }
+.nut-tim { min-height:54px; padding:0 26px; border-radius:16px; background:var(--tim); color:#fff; font-weight:700; border:0; font-size:17px; cursor:pointer; width:100%; }
+.nut-tim:disabled { background:#CFC8D8; cursor:not-allowed; }
+.nut-vien { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border-radius:16px; background:#fff; color:var(--tim);
+  font-weight:700; border:1.5px solid var(--tim); font-size:16.5px; cursor:pointer; text-decoration:none; }
+a.nut-tim { display:inline-flex; align-items:center; justify-content:center; width:auto; text-decoration:none; }
+
+/* Kết quả từng câu: đúng xanh lá dịu; chưa đúng nền mật ấm, không tô đỏ */
+.ketqua { font-size:15px; margin-top:10px; border-radius:14px; padding:10px 14px; }
+.ketqua b { display:block; margin-bottom:2px; }
+.ketqua.dung { background:var(--la-nen); color:var(--la); }
+.ketqua.sai { background:var(--mat-nen); box-shadow:inset 4px 0 0 var(--cat); color:var(--tim); }
+.ketqua.sai b { color:var(--nau); }
+.doi-chieu { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px; }
+.doi-chieu input[type="text"] { flex:1 1 180px; font-weight:400; border-bottom:2px solid var(--tim-vua) !important; background:#fff; }
+.nut-nho { min-height:44px; padding:0 14px; border-radius:999px; border:1.5px solid var(--tim); background:#fff; font-size:14.5px; font-weight:600; color:var(--tim);
+  white-space:nowrap; cursor:pointer; }
+.nut-nho:hover { background:var(--tim); color:#fff; }
+.nut-chu { min-height:44px; padding:0 6px; border:0; background:none; color:var(--chu-phu); font-size:15px; text-decoration:underline; cursor:pointer; }
+.dap-an { margin-top:8px; }
+.tu-doi-chieu { margin:8px 0 0; font-weight:600; }
+
+/* Màn C */
+.ket-qua h2 { font-family:var(--serif); font-weight:500; font-size:clamp(28px, 3.6vw, 32px); margin-top:6px; }
+.ket { background:#fff; border:2px solid var(--cat); border-radius:22px; padding:12px 22px 18px; margin-top:16px; }
+.ket.hs { border-color:var(--vien); }
+.ket h3 { font-size:21px; margin:8px 0 2px; }
+.dong { display:grid; grid-template-columns:44px 1fr auto; gap:14px; align-items:start; padding:12px 0; border-top:1px solid #EFE9E2; }
+.ket > .dong:first-child, .ket h3 + .dong { border-top:0; }
+.dong .bt { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font-weight:700; background:#EDE8F3; }
+.dong .bt.mat { background:var(--mat-nen); color:var(--nau); }
+.dong .bt.la { background:var(--la-nen); color:var(--la); }
+.dong b { display:block; font-size:16.5px; }
+.dong span.giai { color:var(--chu-phu); font-size:15px; }
+.bac { display:flex; gap:4px; margin-top:10px; font-size:12.5px; color:var(--nhat); text-align:center; max-width:520px; }
+.bac div { flex:1; }
+.bac div i { display:block; height:8px; border-radius:4px; background:#ECE7E0; margin-bottom:3px; }
+.bac div.qua i { background:#6B569A; } .bac div.nay i { background:var(--cat); } .bac div.nay { color:var(--tim); font-weight:700; }
+.hang-nut { display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; }
+
+.chep { white-space:pre-wrap; background:#fff; border:1px solid var(--vien); border-radius:16px; padding:14px 16px; margin-top:12px; }
+table { width:100%; border-collapse:collapse; margin-top:14px; font-size:16px; background:#fff; border-radius:14px; }
+td { border-top:1px solid var(--vien); padding:8px 10px; vertical-align:top; }
+td:first-child { font-weight:600; width:45%; }
+footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
+
+@media (max-width:600px) {
+  .khung { padding:0 16px; }
+  .may { padding:16px 14px; }
+  .may-hang { grid-template-columns:60px minmax(0,1fr); gap:12px; }
+  .song { gap:2px; } .song i.cat { margin-left:4px; }
+  .phat { width:60px; height:60px; }
+  .duong-buoc li { font-size:12px; }
+  .doan-ghi { font-size:12px; }
+  .dong { grid-template-columns:44px 1fr; } .dong .nut-nho { grid-column:2; justify-self:start; }
+  .ket { padding:10px 16px 16px; }
+  .cau { padding:12px 14px; }
+  .chac > span { flex-basis:100%; }
+  .chac button { flex:1; padding:0 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto !important; transition:none !important; } }
 </style>
 </head>
 <body>
 <!-- Thanh công cụ chung của Trạm Tư Duy (tramtuduy.org/thanh-cong-cu/) -->
 <header class="tcc" data-thanh-cong-cu data-dang-o="phong-hoc"></header>
 <script src="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.js"></script>
-<header><div class="trong">
-  <a href="index.html">← Danh sách bài nghe</a>
-  <h1 id="tieude">Đang mở bài nghe…</h1>
-  <div class="nhan" id="nhan"></div>
-</div></header>
 
-<main>
-  <div class="canhbao" id="loi" hidden></div>
+<div class="dau"><div class="khung">
+  <a class="ve" href="index.html">← Đôi tai của bạn</a>
+  <p class="mat-nho" id="nhan-tuan">Luyện nghe · Đôi tai thám hiểm</p>
+  <h1 class="serif" id="tieude">Đang mở bài nghe…</h1>
+  <p class="meta" id="meta"></p>
+  <ol class="duong-buoc" id="buoc" aria-label="Các bước của bài nghe" hidden>
+    <li data-s="1">Đọc câu hỏi</li><li data-s="2">Nghe 2 lượt</li><li data-s="3">Viết điều nghe được</li><li data-s="4">Nhìn lại</li>
+  </ol>
+</div></div>
 
-  <section id="khung-nghe" hidden>
-    <h2>Nghe</h2>
-    <div class="loi-kien"><img src="hinh/kien-chao.png" alt="Bạn Kiên" width="72" height="53"><p>Bạn đọc lướt các câu hỏi ở dưới trước, rồi mới bấm nghe nhé. Tớ đoán trước mỗi chỗ trống cần loại từ gì!</p></div>
-    <p class="ghichu">Bạn nghe 2 lần ở tốc độ thường, giống như trong phòng thi. Nghe đủ 2 lần rồi bạn mới đổi được tốc độ.</p>
-    <div id="may-phat"></div>
-    <div class="tocdo" role="group" aria-label="Tốc độ nghe">
-      <span>Tốc độ:</span>
-      <button type="button" data-tocdo="0.75" aria-pressed="false" disabled>0,75</button>
-      <button type="button" data-tocdo="1" aria-pressed="true">1</button>
-      <button type="button" data-tocdo="1.25" aria-pressed="false" disabled>1,25</button>
+<main class="khung">
+  <div class="canhbao" id="loi" role="status" hidden></div>
+
+  <section class="ket-qua" id="ket-qua" hidden aria-labelledby="kq-td">
+    <h2 id="kq-td" tabindex="-1">Đôi tai bạn hôm nay</h2>
+    <p class="meta" id="kq-meta"></p>
+    <div class="ket" id="kq-ba"></div>
+    <div class="ket hs" id="kq-hs"></div>
+  </section>
+
+  <section class="may" id="khung-nghe" hidden aria-label="Máy nghe">
+    <div class="may-hang">
+      <button type="button" class="phat" id="phat" aria-label="Nghe">
+        <svg viewBox="0 0 24 24" aria-hidden="true" id="hinh-phat"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </button>
+      <div>
+        <div class="song" id="song" aria-hidden="true"></div>
+        <div class="doan-ghi" id="doan-ghi" aria-hidden="true"></div>
+        <div class="gio" id="gio" aria-live="off"></div>
+      </div>
     </div>
-    <div class="dem" id="dem" aria-live="polite"></div>
+    <div class="luot" id="luot">
+      <span id="luot-1"><i></i>Lượt 1</span><span id="luot-2"><i></i>Lượt 2</span>
+      <span class="cho" id="cho-toc">· Tốc độ mở sau 2 lượt</span>
+      <span class="tocdo" id="tocdo" role="group" aria-label="Tốc độ nghe" hidden>
+        <button type="button" data-tocdo="0.75" aria-pressed="false">0,75</button>
+        <button type="button" data-tocdo="1" aria-pressed="true">1</button>
+        <button type="button" data-tocdo="1.25" aria-pressed="false">1,25</button>
+      </span>
+    </div>
+    <p class="loi-dan" id="loi-dan" aria-live="polite"></p>
+    <div class="giua-luot" id="giua-luot" hidden><img src="hinh/kien-lam-tiep-340.webp" alt="Kiên" width="340" height="340"><span id="loi-kien"></span></div>
+    <div class="nhap" id="nhap" hidden>
+      <label for="o-nhap">Ô nháp của bạn: ghi nhanh vài chữ vừa bắt được (ô này không chấm, không gửi đi)</label>
+      <textarea id="o-nhap" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    </div>
   </section>
 
   <form id="bai-lam" hidden novalidate>
-    <section>
+    <section class="phan">
       <h2>Phần 1. Điền vào chỗ trống</h2>
       <p class="ghichu">Write NO MORE THAN four words in each blank. Mỗi chỗ trống bạn viết không quá 4 từ.</p>
       <div class="vidu" id="vidu" hidden></div>
-      <ol class="cau" id="dien-tu"></ol>
+      <div id="dien-tu"></div>
     </section>
-    <section id="khung-tn">
+    <section class="phan" id="khung-tn">
       <h2>Phần 2. Chọn câu trả lời đúng</h2>
-      <ol class="cau" id="trac-nghiem"></ol>
+      <div id="trac-nghiem"></div>
     </section>
-    <section>
-      <button class="nut" type="submit" id="nop">Nộp bài</button>
-      <p class="ghichu" id="nhac-nop" style="margin:10px 0 0"></p>
-    </section>
+    <div class="nop-khung">
+      <button class="nut-tim" type="submit" id="nop">Nộp bài</button>
+      <p class="ghichu" id="nhac-nop" style="margin-top:8px"></p>
+    </div>
   </form>
 
-  <section id="nhan-xet" class="nx" hidden>
-    <h2>Nhận xét cho bạn</h2>
-    <p class="diem" id="diem-nx"></p>
-    <p class="ghichu" id="ho-so" aria-live="polite"></p>
-    <h3 class="tot">Điểm tốt của bạn</h3>
-    <ul id="nx-tot"></ul>
-    <h3 class="sua" id="nx-sua-td">Chỗ bạn cần sửa</h3>
-    <ul id="nx-sua"></ul>
-    <h3 class="tiep">Việc bạn làm tiếp</h3>
-    <ul id="nx-tiep"></ul>
-    <button type="button" class="nut-phu" id="lam-lai">Làm lại bài</button>
-  </section>
-
-  <section id="khung-chep" hidden>
+  <section class="phan" id="khung-chep" hidden>
     <h2>Phần 3. Bản chép lời</h2>
     <p class="ghichu">Bạn nghe lại và nhìn theo từng câu. Lúc này bạn đổi tốc độ được rồi.</p>
     <div class="chep" id="chep"></div>
     <table id="cum-tu"></table>
+    <p style="margin:18px 0 0"><button type="button" class="nut-vien" id="lam-lai">Làm lại bài</button></p>
   </section>
+  <footer class="nguon" id="nguon"></footer>
 </main>
 
-<footer id="nguon"></footer>
-
 <script src="cau-hinh.js"></script>
+<script src="doi-tai.js"></script>
+<script src="gio-mo.js"></script>
 <script>
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var SO_LAN_NGHE = 2;
-  var bai = null, mayPhat = null, soLanNghe = 0, daNop = false, moKhoa = false;
+  var SO_LAN_NGHE = 2, SO_DOAN = 4, SO_VACH = 56;
+  // Gửi phút học thật về hồ sơ (luật giọt mật, cô 05/12): ln_nop nhận p_phut từ 07/12 (migration ln_nop_phut), ghi vào bai_lam.thoi_gian_phut.
+  var GUI_PHUT = true;
+  // Gửi độ chắc, kiểu lỗi, số lượt nghe, nghe chậm, chỗ tự sửa (migration 20261211000001_ln_doi_tai). Bật khi phiên Web đã áp trên Supabase thật.
+  var DOI_TAI_MAY_CHU = false;
+  var bai = null, mayPhat = null, soLanNghe = 0, daNop = false, moKhoa = false, daPhat = false, nghePham = false;
+  var doDai = 0, vach = [], dsCau = [], doanChon = null;
 
   function tao(the, chu, lop) {
     var e = document.createElement(the);
@@ -153,6 +270,41 @@
     return e;
   }
   function baoLoi(chu) { var o = $("loi"); o.textContent = chu; o.hidden = false; }
+  var SO_CHU = ["Không", "Một", "Hai", "Ba", "Bốn", "Năm", "Sáu", "Bảy", "Tám", "Chín"];
+  function soChu(n) { return SO_CHU[n] || String(n); }
+  function noiCau(ds) { return ds.length < 2 ? "câu " + ds[0] : "câu " + ds.slice(0, -1).join(", ") + " và câu " + ds[ds.length - 1]; }
+  function phutGiay(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
+
+  // ----- Bốn bước, lời dẫn, Kiên giữa hai lượt -----
+  function denBuoc(n) {
+    var ds = $("buoc").children;
+    for (var i = 0; i < ds.length; i++) {
+      ds[i].className = i + 1 < n ? "qua" : i + 1 === n ? "dang" : "";
+      if (i + 1 === n) ds[i].setAttribute("aria-current", "step"); else ds[i].removeAttribute("aria-current");
+    }
+  }
+  function capNhatBuoc() {
+    var dangPhat = mayPhat && !mayPhat.paused, dan = "", kien = "";
+    if (daNop) { denBuoc(4); dan = "Bạn bấm vào sóng âm để nghe lại đúng chỗ mình muốn."; }
+    else if (moKhoa) { denBuoc(3); dan = "Bạn đã nghe đủ hai lượt. Giờ bạn viết đúng điều tai mình nghe được. Chưa chắc thì viết điều bạn bắt được, đừng đoán bừa."; }
+    else if (soLanNghe === 1) {
+      denBuoc(2);
+      if (dangPhat) dan = "Lượt 2: bạn nghe kỹ từng chỗ trống.";
+      else kien = "Kiên: “Lượt 1 xong rồi. Bạn ghi nhanh vài chữ vừa bắt được vào ô nháp, rồi nghe lượt 2 để kiểm lại nhé.”";
+    } else if (daPhat) { denBuoc(2); dan = "Lượt 1: bạn nghe lấy ý chính, chưa cần viết vội."; }
+    else { denBuoc(1); dan = "Bạn đọc lướt các câu hỏi bên dưới trước. Biết mình cần nghe điều gì thì tai sẽ bắt được ý. Sẵn sàng thì bấm ▶."; }
+    $("loi-dan").textContent = dan; $("loi-dan").hidden = !dan;
+    $("loi-kien").textContent = kien; $("giua-luot").hidden = !kien;
+    $("nhap").hidden = soLanNghe < 1 || daNop;
+  }
+
+  // ----- Phút học thật: chỉ đếm lúc trang đang hiện và bạn đang nghe hoặc vừa thao tác (không tính lúc treo máy) -----
+  var giayHoc = 0, lanCuoi = Date.now();
+  ["click", "keydown", "input", "scroll", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { lanCuoi = Date.now(); }, { passive: true }); });
+  setInterval(function () {
+    var dangNghe = mayPhat && !mayPhat.paused;
+    if (document.visibilityState === "visible" && (dangNghe || Date.now() - lanCuoi < 120000)) giayHoc += 5;
+  }, 5000);
 
   // So đáp án: không phân biệt hoa thường, bỏ dấu câu ở hai đầu, gộp khoảng trắng.
   function chuan(s) {
@@ -164,75 +316,159 @@
   function demTu(s) { var t = chuan(s); return t ? t.split(" ").length : 0; }
 
   function capNhatDem() {
-    var o = $("dem");
-    if (moKhoa) {
-      o.textContent = "Bạn đã nghe đủ " + SO_LAN_NGHE + " lần. Bây giờ bạn chọn tốc độ được rồi.";
-    } else {
-      o.textContent = "Bạn đã nghe " + soLanNghe + " trên " + SO_LAN_NGHE + " lần.";
-    }
-    $("nhac-nop").textContent = (moKhoa || daNop) ? "" :
-      "Bạn nghe đủ " + SO_LAN_NGHE + " lần rồi mới nộp bài được nhé.";
+    $("luot-1").lastChild.textContent = soLanNghe >= 1 ? "Lượt 1 xong" : "Lượt 1";
+    $("luot-2").lastChild.textContent = soLanNghe >= 2 ? "Lượt 2 xong" : "Lượt 2";
+    $("luot-1").firstChild.className = soLanNghe >= 1 ? "du" : "";
+    $("luot-2").firstChild.className = soLanNghe >= 2 ? "du" : "";
+    $("cho-toc").hidden = moKhoa; $("tocdo").hidden = !moKhoa;
+    $("song").classList.toggle("cham-duoc", moKhoa);
+    $("nhac-nop").textContent = (moKhoa || daNop) ? "" : "Bạn nghe đủ " + SO_LAN_NGHE + " lượt rồi mới nộp bài được nhé.";
     $("nop").disabled = daNop || !moKhoa;
+    capNhatBuoc();
   }
-  function moKhoaTocDo() {
-    moKhoa = true;
-    document.querySelectorAll(".tocdo button").forEach(function (b) { b.disabled = false; });
-    capNhatDem();
-  }
+  function moKhoaTocDo() { moKhoa = true; capNhatDem(); }
   function datTocDo(v) {
     if (mayPhat) mayPhat.playbackRate = v;
-    document.querySelectorAll(".tocdo button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(parseFloat(b.dataset.tocdo) === v));
+    document.querySelectorAll("#tocdo button").forEach(function (b) { b.setAttribute("aria-pressed", String(parseFloat(b.dataset.tocdo) === v)); });
+  }
+
+  // ----- Sóng âm chia đoạn: vẽ từ chính bản ghi (độ to từng khúc); trình duyệt không đọc được thì vẽ sóng mẫu -----
+  function veSong(dinh) {
+    var song = $("song"); song.textContent = ""; vach = [];
+    for (var i = 0; i < SO_VACH; i++) {
+      var v = tao("i", null, i > 0 && i % (SO_VACH / SO_DOAN) === 0 ? "cat" : "");
+      v.style.height = Math.round(16 + 84 * dinh[i]) + "%";
+      song.appendChild(v); vach.push(v);
+    }
+    var ghi = $("doan-ghi"); ghi.textContent = "";
+    for (var d = 1; d <= SO_DOAN; d++) ghi.appendChild(tao("span", "Đoạn " + d));
+    capNhatSong();
+  }
+  function songMau(ten) {
+    var h = 0, ra = [];
+    for (var i = 0; i < ten.length; i++) h = (h * 31 + ten.charCodeAt(i)) >>> 0;
+    for (var j = 0; j < SO_VACH; j++) { h = (h * 1103515245 + 12345) >>> 0; ra.push(0.25 + 0.75 * ((h >>> 8) % 1000) / 1000); }
+    return ra;
+  }
+  function docSong() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || !window.fetch) return;
+    fetch(bai.media).then(function (r) { if (!r.ok) throw new Error(); return r.arrayBuffer(); }).then(function (buf) {
+      var ac = new AC();
+      return new Promise(function (ok, hong) { ac.decodeAudioData(buf, ok, hong); }).then(function (am) {
+        var kenh = am.getChannelData(0), khuc = Math.floor(kenh.length / SO_VACH), dinh = [], lon = 0;
+        for (var i = 0; i < SO_VACH; i++) {
+          var tong = 0; for (var k = i * khuc; k < (i + 1) * khuc; k += 16) tong += kenh[k] * kenh[k];
+          var rms = Math.sqrt(tong / (khuc / 16)); dinh.push(rms); if (rms > lon) lon = rms;
+        }
+        if (ac.close) ac.close();
+        if (lon > 0) veSong(dinh.map(function (x) { return Math.pow(x / lon, 0.8); }));
+      });
+    }).catch(function () { /* giữ sóng mẫu */ });
+  }
+  function capNhatSong() {
+    var dd = doDai || (mayPhat && mayPhat.duration) || 0, t = mayPhat ? mayPhat.currentTime : 0, ty = dd ? t / dd : 0;
+    vach.forEach(function (v, i) {
+      var giua = (i + 0.5) / SO_VACH;
+      v.classList.toggle("da", giua <= ty);
+      v.classList.toggle("chon", !!doanChon && dd > 0 && giua * dd >= doanChon[0] && giua * dd <= doanChon[1]);
     });
+    var dang = dd ? Math.min(SO_DOAN - 1, Math.floor(ty * SO_DOAN)) : -1;
+    var ds = $("doan-ghi").children;
+    for (var i = 0; i < ds.length; i++) ds[i].className = (mayPhat && !mayPhat.paused && i === dang) ? "dang" : "";
+    $("gio").textContent = dd ? phutGiay(t) + " / " + phutGiay(dd) : "";
+  }
+  function doanThu(giay) { var dd = doDai || 1; return Math.min(SO_DOAN, Math.floor(giay / dd * SO_DOAN) + 1); }
+
+  function hinhNut() {
+    var dang = mayPhat && !mayPhat.paused;
+    $("hinh-phat").innerHTML = dang ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5.5v13l11-6.5z"/>';
+    $("phat").setAttribute("aria-label", dang ? "Tạm dừng" : soLanNghe >= SO_LAN_NGHE ? "Nghe lại" : "Nghe lượt " + (soLanNghe + 1));
   }
 
   function dungMayPhat() {
-    var duoi = String(bai.media || "").split(".").pop().toLowerCase();
-    var laTieng = ["mp3", "m4a", "wav", "ogg"].indexOf(duoi) !== -1;
-    mayPhat = document.createElement(laTieng ? "audio" : "video");
-    mayPhat.controls = true;
+    mayPhat = new Audio();
     mayPhat.preload = "metadata";
     mayPhat.setAttribute("playsinline", "");
     mayPhat.src = bai.media;
+    veSong(songMau(bai.ma || "bai"));
+    docSong();
+    mayPhat.addEventListener("loadedmetadata", function () { doDai = mayPhat.duration || 0; capNhatSong(); });
+    mayPhat.addEventListener("play", function () { if (!daPhat) daPhat = true; hinhNut(); capNhatBuoc(); });
+    mayPhat.addEventListener("pause", function () { hinhNut(); capNhatBuoc(); capNhatSong(); });
+    mayPhat.addEventListener("timeupdate", function () {
+      if (!daNop && !mayPhat.paused && mayPhat.playbackRate < 1) nghePham = true;   // có nghe chậm trước khi nộp
+      capNhatSong();
+    });
     mayPhat.addEventListener("ended", function () {
+      if (doanChon) { doanChon = null; capNhatSong(); return; }
       soLanNghe += 1;
       if (soLanNghe >= SO_LAN_NGHE && !moKhoa) moKhoaTocDo(); else capNhatDem();
+      hinhNut();
     });
-    mayPhat.addEventListener("ratechange", function () {
-      if (!moKhoa && mayPhat.playbackRate !== 1) mayPhat.playbackRate = 1;
-    });
+    // Trước khi nghe đủ hai lượt: tốc độ gốc, như phòng thi.
+    mayPhat.addEventListener("ratechange", function () { if (!moKhoa && mayPhat.playbackRate !== 1) mayPhat.playbackRate = 1; });
     mayPhat.addEventListener("error", function () {
       baoLoi("Chưa mở được bản ghi của bài này. Bạn báo cô giúp nhé. Trong lúc chờ, bạn vẫn xem được câu hỏi.");
+      $("phat").disabled = true;
       moKhoaTocDo();
     });
-    $("may-phat").appendChild(mayPhat);
-    document.querySelectorAll(".tocdo button").forEach(function (b) {
-      b.addEventListener("click", function () { datTocDo(parseFloat(b.dataset.tocdo)); });
+    $("phat").addEventListener("click", function () {
+      if (mayPhat.paused) { if (doanChon) { doanChon = null; } mayPhat.play().catch(function () {}); } else mayPhat.pause();
     });
+    // Sau hai lượt: chạm sóng âm để tới đúng chỗ muốn nghe.
+    $("song").addEventListener("click", function (e) {
+      if (!moKhoa || !doDai) return;
+      var r = this.getBoundingClientRect(), ty = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      doanChon = null; mayPhat.currentTime = ty * doDai; mayPhat.play().catch(function () {});
+    });
+    document.querySelectorAll("#tocdo button").forEach(function (b) { b.addEventListener("click", function () { datTocDo(parseFloat(b.dataset.tocdo)); }); });
+    hinhNut();
   }
 
+  // ----- Câu hỏi. Mỗi câu một chạm "Chắc · Hơi chắc · Đoán" -----
+  function nutChac(c) {
+    var o = tao("div", null, "chac"); o.setAttribute("role", "group"); o.setAttribute("aria-label", "Bạn chắc đến đâu ở câu " + c.so);
+    o.appendChild(tao("span", "Bạn chắc đến đâu?"));
+    [["chac", "Chắc"], ["hoi", "Hơi chắc"], ["doan", "Đoán"]].forEach(function (x) {
+      var b = tao("button", x[1]); b.type = "button"; b.dataset.chac = x[0]; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        if (daNop) return;
+        c.chac = c.chac === x[0] ? null : x[0];
+        o.querySelectorAll("button").forEach(function (n) { n.setAttribute("aria-pressed", String(n.dataset.chac === c.chac)); });
+      });
+      o.appendChild(b);
+    });
+    c.nutChac = o;
+    return o;
+  }
   // Câu điền từ: chỗ trống viết là ____ (bốn dấu gạch dưới) trong dữ liệu.
   function dungDienTu() {
     var ds = $("dien-tu");
     (bai.dienTu || []).forEach(function (c, i) {
-      var li = tao("li");
+      var cau = { id: "dt" + (i + 1), loai: "dien", so: dsCau.length + 1, kyNang: c.kyNang, viec: DoiTai.viecCua("dien", c.kyNang, c.viec), doiCach: c.doiCach || null };
+      var khoi = tao("div", null, "cau"); khoi.id = "cau-" + cau.id;
+      var p = tao("p"); p.appendChild(tao("span", cau.so + ".", "so"));
       var manh = String(c.cau).split("____");
-      li.appendChild(document.createTextNode(manh[0]));
+      p.appendChild(document.createTextNode(manh[0]));
       var o = tao("input");
-      o.type = "text"; o.name = "dt" + i; o.autocomplete = "off";
+      o.type = "text"; o.name = cau.id; o.autocomplete = "off";
       o.setAttribute("autocapitalize", "off"); o.spellcheck = false;
-      o.setAttribute("aria-label", "Chỗ trống câu " + (i + 1));
-      li.appendChild(o);
-      li.appendChild(document.createTextNode(manh.slice(1).join("____")));
-      ds.appendChild(li);
+      o.setAttribute("aria-label", "Chỗ trống câu " + cau.so);
+      o.size = 16;
+      o.addEventListener("input", function () { o.size = Math.max(16, Math.min(40, o.value.length + 2)); });
+      p.appendChild(o);
+      p.appendChild(document.createTextNode(manh.slice(1).join("____")));
+      khoi.appendChild(p); khoi.appendChild(nutChac(cau));
+      cau.khoi = khoi; cau.o = o;
+      ds.appendChild(khoi); dsCau.push(cau);
     });
     if (bai.viDu && bai.viDu.cau) {
-      var v = $("vidu");
-      var manh = String(bai.viDu.cau).split("____");
+      var v = $("vidu"), m = String(bai.viDu.cau).split("____");
       v.appendChild(tao("strong", "Example: "));
-      v.appendChild(document.createTextNode(manh[0]));
+      v.appendChild(document.createTextNode(m[0]));
       v.appendChild(tao("u", bai.viDu.dapAn || ""));
-      v.appendChild(document.createTextNode(manh.slice(1).join("")));
+      v.appendChild(document.createTextNode(m.slice(1).join("")));
       v.hidden = false;
     }
   }
@@ -240,24 +476,28 @@
     var ds = $("trac-nghiem"), cac = bai.tracNghiem || [];
     if (!cac.length) { $("khung-tn").hidden = true; return; }
     cac.forEach(function (c, i) {
-      var li = tao("li");
-      li.appendChild(tao("div", c.cau));
+      var cau = { id: "tn" + (i + 1), loai: "chon", so: dsCau.length + 1, kyNang: c.kyNang, viec: DoiTai.viecCua("chon", c.kyNang, c.viec), doiCach: c.doiCach || null };
+      var khoi = tao("div", null, "cau"); khoi.id = "cau-" + cau.id;
+      var p = tao("p"); p.appendChild(tao("span", cau.so + ".", "so")); p.appendChild(document.createTextNode(c.cau));
+      khoi.appendChild(p);
       (c.luaChon || []).forEach(function (lc, j) {
         var nhan = tao("label", null, "chon");
-        var o = tao("input"); o.type = "radio"; o.name = "tn" + i; o.value = String(j);
+        var o = tao("input"); o.type = "radio"; o.name = cau.id; o.value = String(j);
         nhan.appendChild(o);
         nhan.appendChild(document.createTextNode(String.fromCharCode(65 + j) + ". " + lc));
-        li.appendChild(nhan);
+        khoi.appendChild(nhan);
       });
-      ds.appendChild(li);
+      khoi.appendChild(nutChac(cau));
+      cau.khoi = khoi;
+      ds.appendChild(khoi); dsCau.push(cau);
     });
   }
 
-  function hienKetQua(li, dung, dau, chu) {
+  function hienKetQua(khoi, dung, dau, chu) {
     var o = tao("div", null, "ketqua " + (dung ? "dung" : "sai"));
     o.appendChild(tao("b", dau));
-    o.appendChild(document.createTextNode(chu));
-    li.appendChild(o);
+    if (chu) o.appendChild(document.createTextNode(chu));
+    khoi.appendChild(o);
     return o;
   }
 
@@ -268,9 +508,7 @@
     for (j = 0; j <= n; j++) truoc[j] = j;
     for (i = 1; i <= m; i++) {
       nay = [i];
-      for (j = 1; j <= n; j++) {
-        nay[j] = Math.min(truoc[j] + 1, nay[j - 1] + 1, truoc[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      }
+      for (j = 1; j <= n; j++) nay[j] = Math.min(truoc[j] + 1, nay[j - 1] + 1, truoc[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
       truoc = nay;
     }
     return truoc[n];
@@ -303,89 +541,89 @@
         return false;
       });
       if (cungGoc && lech.length) {
-        return { loai: "am-cuoi", gan: gan, loi: "Bạn nghe đúng từ, nhưng chưa bắt được âm cuối của từ “" +
-          lech.join("”, “") + "”. Âm cuối thường được nói rất nhẹ." };
+        return { loai: "am-cuoi", gan: gan, loi: "Bạn nghe đúng từ, nhưng chưa bắt được âm cuối của một từ. Âm cuối thường được nói rất nhẹ." };
       }
     }
     var thieu = tuDa.filter(function (w) { return tu.indexOf(w) === -1; });
     var thua = tu.filter(function (w) { return tuDa.indexOf(w) === -1; });
-    if (!thua.length && thieu.length) {
-      return { loai: "thieu-tu", gan: gan, loi: "Bạn nghe được một phần của cụm từ. Bạn còn thiếu: “" + thieu.join(" ") + "”." };
-    }
-    if (!thieu.length && thua.length) {
-      return { loai: "thua-tu", gan: gan, loi: "Bạn nghe đúng, nhưng viết thừa: “" + thua.join(" ") + "”." };
-    }
-    if (kc <= Math.max(1, Math.floor(d.length * 0.2))) {
-      return { loai: "chinh-ta", gan: gan, loi: "Bạn nghe đúng, nhưng viết chưa đúng chính tả." };
-    }
-    return { loai: "nghe-khac", gan: gan, loi: "Bạn nghe thành một cụm từ khác." };
+    if (!thua.length && thieu.length) return { loai: "thieu-tu", gan: gan, loi: "Bạn nghe được một phần của cụm từ, còn thiếu một chút." };
+    if (!thieu.length && thua.length) return { loai: "thua-tu", gan: gan, loi: "Bạn nghe đúng, nhưng viết thừa: “" + thua.join(" ") + "”." };
+    if (kc <= Math.max(1, Math.floor(d.length * 0.2))) return { loai: "chinh-ta", gan: gan, loi: "Bạn nghe đúng, nhưng viết chưa đúng chính tả." };
+    return { loai: "nghe-khac", gan: gan, loi: "Chỗ này nhiều bạn cũng vấp: bạn nghe thành một cụm từ khác." };
   }
 
-  // Nút nghe lại đúng đoạn có đáp án. Dữ liệu: "doan": [giây bắt đầu, giây kết thúc].
-  function nutNgheLai(doan) {
-    var b = tao("button", "Nghe lại đoạn này", "nut-phu");
+  // Nghe lại đúng đoạn có đáp án. Dữ liệu máy chủ trả: "doan": [giây bắt đầu, giây kết thúc]. Đoạn đang phát sáng màu cát trên sóng âm.
+  function ngheDoan(doan) {
+    if (!mayPhat || !doan) return;
+    doanChon = doan;
+    mayPhat.currentTime = doan[0];
+    var dung = function () {
+      if (mayPhat.currentTime >= doan[1] || doanChon !== doan) {
+        mayPhat.removeEventListener("timeupdate", dung);
+        if (doanChon === doan) { mayPhat.pause(); doanChon = null; capNhatSong(); }
+      }
+    };
+    mayPhat.addEventListener("timeupdate", dung);
+    mayPhat.play().catch(function () {});
+  }
+  function nutNgheLai(doan, chu) {
+    var b = tao("button", chu || "▶ Nghe lại đoạn này", "nut-nho");
     b.type = "button";
-    b.addEventListener("click", function () {
-      if (!mayPhat) return;
-      var het = doan[1];
-      mayPhat.currentTime = doan[0];
-      var dung = function () {
-        if (mayPhat.currentTime >= het) { mayPhat.pause(); mayPhat.removeEventListener("timeupdate", dung); }
-      };
-      mayPhat.addEventListener("timeupdate", dung);
-      mayPhat.play();
-      $("khung-nghe").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    b.addEventListener("click", function () { ngheDoan(doan); });
     return b;
   }
 
-  function themDong(id, chu) { $(id).appendChild(tao("li", chu)); }
-  function vietNhanXet(kq, diem, tong) {
-    var tyLe = tong ? diem / tong : 0, dem = kq.loai;
-    $("diem-nx").textContent = "Bạn làm đúng " + diem + " trên " + tong + " câu.";
-
-    // Điểm tốt: chỉ nói điều có thật trong bài làm.
-    if (kq.tongDT && kq.dungDT === kq.tongDT) themDong("nx-tot", "Bạn điền đúng cả " + kq.tongDT + " chỗ trống. Bạn nghe và viết cụm từ rất chắc.");
-    else if (kq.dungDT) themDong("nx-tot", "Bạn điền đúng " + kq.dungDT + " trên " + kq.tongDT + " chỗ trống.");
-    if (kq.tongTN && kq.dungTN === kq.tongTN) themDong("nx-tot", "Bạn chọn đúng cả " + kq.tongTN + " câu trắc nghiệm. Bạn hiểu rõ nội dung bài nghe.");
-    else if (kq.dungTN) themDong("nx-tot", "Bạn chọn đúng " + kq.dungTN + " trên " + kq.tongTN + " câu trắc nghiệm.");
-    if (kq.kyNangTot.length) themDong("nx-tot", "Kỹ năng bạn làm tốt: " + kq.kyNangTot.join(", ") + ".");
-    var ganDung = (dem["mao-tu"] || 0) + (dem["am-cuoi"] || 0) + (dem["chinh-ta"] || 0) + (dem["thua-tu"] || 0);
-    if (ganDung) themDong("nx-tot", "Ở " + ganDung + " chỗ trống, bạn đã nghe ra đúng từ. Bạn chỉ còn sai ở cách viết.");
-    themDong("nx-tot", "Bạn đã nghe đủ " + SO_LAN_NGHE + " lần và làm đến hết bài. Đó là cách luyện đúng.");
-
-    // Chỗ cần sửa: gom theo loại lỗi.
-    var sua = [];
-    if (dem["am-cuoi"]) sua.push("Âm cuối của từ, như “s”, “es”, “ed”: bạn sai " + dem["am-cuoi"] + " chỗ. Khi nghe lại, bạn để ý tiếng gió nhẹ ở cuối từ.");
-    if (dem["mao-tu"]) sua.push("Từ nhỏ “a”, “an”, “the”: bạn sai " + dem["mao-tu"] + " chỗ. Các từ này nói rất nhanh và nhẹ. Bạn đọc lại cả câu để xem câu cần từ nào.");
-    if (dem["chinh-ta"]) sua.push("Chính tả: bạn sai " + dem["chinh-ta"] + " chỗ. Bạn chép cụm từ đúng vào sổ lỗi và viết lại ba lần.");
-    if (dem["thieu-tu"]) sua.push("Nghe chưa trọn cụm từ: " + dem["thieu-tu"] + " chỗ. Trước khi nghe, bạn đọc câu hỏi và đoán chỗ trống cần mấy từ.");
-    if (dem["thua-tu"]) sua.push("Viết thừa từ: " + dem["thua-tu"] + " chỗ. Bạn chỉ viết đúng phần còn thiếu của câu.");
-    if (dem["qua-dai"]) sua.push("Viết quá 4 từ: " + dem["qua-dai"] + " chỗ. Trong đề thi, câu trả lời quá 4 từ không được điểm.");
-    if (dem["nghe-khac"]) sua.push("Nghe thành cụm từ khác: " + dem["nghe-khac"] + " chỗ. Bạn bấm “Nghe lại đoạn này” ở từng câu và nhìn theo bản chép lời.");
-    if (dem["bo-trong"]) sua.push("Bỏ trống: " + dem["bo-trong"] + " chỗ. Lần sau bạn cứ ghi điều mình nghe được, kể cả khi chưa chắc.");
-    if (kq.kyNangYeu.length) sua.push("Kỹ năng bạn cần luyện thêm: " + kq.kyNangYeu.join(", ") + ".");
-    if (kq.tongTN - kq.dungTN) sua.push("Trắc nghiệm: bạn sai " + (kq.tongTN - kq.dungTN) + " câu. Bạn đọc lời giải thích dưới từng câu để biết câu nào trong bài nghe cho đáp án.");
-    if (!sua.length) { $("nx-sua-td").hidden = true; $("nx-sua").hidden = true; }
-    sua.forEach(function (c) { themDong("nx-sua", c); });
-
-    // Việc làm tiếp theo mức điểm.
-    if (tyLe >= 0.9) {
-      themDong("nx-tiep", "Bạn nghe lại một lần ở tốc độ 1,25 để tai quen với giọng nói nhanh hơn.");
-      themDong("nx-tiep", "Bạn chọn ba cụm từ trong bảng bên dưới và đặt một câu với mỗi cụm.");
-    } else if (tyLe >= 0.6) {
-      themDong("nx-tiep", "Bạn mở bản chép lời bên dưới, nghe lại và nhìn theo từng câu.");
-      themDong("nx-tiep", "Bạn chép các cụm từ mình sai vào sổ lỗi, rồi đọc to theo người nói.");
-      themDong("nx-tiep", "Ngày mai bạn bấm “Làm lại bài” để kiểm tra xem mình đã nhớ chưa.");
+  // Tự đối chiếu: câu chưa đúng thì nghe lại đoạn đó, viết lại hoặc chọn lại, bấm Đối chiếu; đáp án nằm sau một chạm.
+  // Lần đối chiếu này chỉ để bạn tự kiểm, không đổi điểm đã ghi vào hồ sơ.
+  function khungDoiChieu(khung, cau, c) {
+    var kieu = cau.loai === "dien" ? "dt" : "tn", khoi = cau.khoi;
+    var hang = tao("div", null, "doi-chieu"), oViet = null, ketDC = tao("p", null, "tu-doi-chieu");
+    ketDC.hidden = true;
+    if (c.doan && c.doan.length === 2) hang.appendChild(nutNgheLai(c.doan));
+    if (kieu === "dt") {
+      oViet = tao("input"); oViet.type = "text"; oViet.autocomplete = "off"; oViet.spellcheck = false;
+      oViet.setAttribute("autocapitalize", "off"); oViet.placeholder = "Nghe lại rồi viết lại";
+      oViet.setAttribute("aria-label", "Viết lại câu " + cau.so + " sau khi nghe lại");
+      hang.appendChild(oViet);
     } else {
-      themDong("nx-tiep", "Bài này còn khó với bạn, và điều đó là bình thường khi luyện tiếng Anh thật.");
-      themDong("nx-tiep", "Bạn nghe lại ở tốc độ 0,75 và nhìn theo bản chép lời bên dưới.");
-      themDong("nx-tiep", "Bạn chép các cụm từ mình sai vào sổ lỗi, đọc to theo người nói, rồi bấm “Làm lại bài”.");
+      khoi.querySelectorAll("input").forEach(function (o) { o.disabled = false; });
     }
-    themDong("nx-tiep", "Bạn ghi điểm của bài này vào phiếu tự theo dõi.");
-    $("lam-lai").addEventListener("click", function () { location.reload(); });
-    $("nhan-xet").hidden = false;
+    var nutDC = tao("button", "Đối chiếu", "nut-nho"); nutDC.type = "button";
+    var nutXem = tao("button", "Xem đáp án", "nut-chu"); nutXem.type = "button";
+    hang.appendChild(nutDC); hang.appendChild(nutXem);
+    var dapAn = tao("div", null, "dap-an"); dapAn.hidden = true;
+    var daChu = kieu === "dt" ? "Đáp án: " + ([].concat(c.chapNhan || c.dapAn || [])[0] || "") + ". "
+      : "Đáp án: " + String.fromCharCode(65 + Number(c.dapAn)) + ". ";
+    dapAn.textContent = daChu + (c.giaiThich || "") + (c.meo ? " Mẹo: " + c.meo : "");
+    var daMo = false;
+    function moDapAn() { dapAn.hidden = false; nutXem.hidden = true; daMo = true; }
+    nutXem.addEventListener("click", moDapAn);
+    var soLan = 0;
+    nutDC.addEventListener("click", function () {
+      soLan += 1;
+      var dung;
+      if (kieu === "dt") {
+        var ds = [].concat(c.chapNhan || c.dapAn || []);
+        dung = demTu(oViet.value) <= 4 && ds.some(function (d) { return chuan(d) === chuan(oViet.value); });
+      } else {
+        var chon = khoi.querySelector("input:checked");
+        dung = !!chon && String(chon.value) === String(c.dapAn);
+      }
+      ketDC.hidden = false;
+      if (dung) {
+        ketDC.textContent = "Lần này bạn nghe ra rồi. Đôi tai của bạn vừa tự sửa được một chỗ.";
+        // Tự sửa chỉ tính khi bạn sửa đúng trước khi mở đáp án.
+        if (!daMo && !bai.laBaiMau) ghiTuSua(cau, oViet ? oViet.value.trim() : "");
+        moDapAn(); nutDC.disabled = true;
+        if (oViet) oViet.readOnly = true; else khoi.querySelectorAll("input").forEach(function (o) { o.disabled = true; });
+      } else {
+        ketDC.textContent = soLan < 2 ? "Chưa khớp. Bạn nghe lại đoạn này thêm một lần, chú ý từng từ nhỏ."
+          : "Chỗ này còn khó. Bạn mở đáp án, rồi nghe lại để thấy người nói nói thế nào.";
+      }
+    });
+    khung.appendChild(hang); khung.appendChild(ketDC); khung.appendChild(dapAn);
   }
+
   // ----- Mã riêng của học sinh: cô gửi đường dẫn có ?ma=…; trang nhớ mã trên máy này -----
   var KHOA_MA = "luyennghe-ma";
   function layMa() {
@@ -408,6 +646,11 @@
       });
     });
   }
+  function ghiTuSua(cau, viet) {
+    DoiTai.tuSua(bai.ma, cau.id, viet);
+    var ma = layMa();
+    if (DOI_TAI_MAY_CHU && ma) goi("ln_tu_sua", { p_ma: ma, p_bai: bai.ma, p_cau: cau.id }).catch(function () {});
+  }
   // Bài mẫu (không có trên máy chủ) chấm ngay trên trang, trả về cùng dạng với máy chủ.
   function chamTaiCho(traLoi) {
     var ct = {};
@@ -428,70 +671,96 @@
     if (daNop || !moKhoa) return;
     daNop = true;
     $("nop").disabled = true; $("nop").textContent = "Đang chấm bài…";
-    var mauDT = $("dien-tu").children, mauTN = $("trac-nghiem").children, traLoi = {};
-    (bai.dienTu || []).forEach(function (c, i) { traLoi["dt" + (i + 1)] = mauDT[i].querySelector("input").value; });
-    (bai.tracNghiem || []).forEach(function (c, i) {
-      var chon = mauTN[i].querySelector("input:checked"); if (chon) traLoi["tn" + (i + 1)] = chon.value;
+    var traLoi = {};
+    dsCau.forEach(function (c) {
+      if (c.loai === "dien") traLoi[c.id] = c.o.value;
+      else { var chon = c.khoi.querySelector("input:checked"); if (chon) traLoi[c.id] = chon.value; }
     });
     var ma = layMa();
+    var thamSo = { p_ma: ma, p_bai: bai.ma, p_tra_loi: traLoi, p_lan_nghe: soLanNghe };
+    if (GUI_PHUT) thamSo.p_phut = Math.min(60, Math.round(giayHoc / 6) / 10);
+    if (DOI_TAI_MAY_CHU) {
+      var cc = {};
+      dsCau.forEach(function (c) { if (c.chac) cc[c.id] = { chac: c.chac }; });
+      thamSo.p_chi_tiet = { cham: nghePham, giong: bai.giong || "", doDai: Math.round(doDai * 10) / 10, cau: cc };
+    }
     var hoi = bai.laBaiMau ? Promise.resolve(chamTaiCho(traLoi))
-      : ma ? goi("ln_nop", { p_ma: ma, p_bai: bai.ma, p_tra_loi: traLoi, p_lan_nghe: soLanNghe })
+      : ma ? goi("ln_nop", thamSo)
            : goi("ln_cham", { p_bai: bai.ma, p_tra_loi: traLoi });
-    hoi.then(function (kqMay) { hienChamBai(kqMay, traLoi); })
+    hoi.then(function (kqMay) { hienChamBai(kqMay, traLoi, thamSo.p_phut || Math.round(giayHoc / 6) / 10); })
       .catch(function (loi) {
         daNop = false; $("nop").textContent = "Nộp bài"; capNhatDem();
         baoLoi(loi.message);
       });
   }
 
-  function hienChamBai(kqMay, traLoi) {
+  // Câu chính của dòng "còn trượt ở đâu" theo kiểu lỗi.
+  var TRUOT = {
+    "am-cuoi": ["chỗ trượt ở âm cuối “-s”, “-ed”", "bạn nghe đúng từ, chỉ thiếu đuôi. Nghe lại đúng đoạn ấy và tự sửa."],
+    "mao-tu": ["chỗ trượt ở từ nhỏ “a”, “an”, “the”", "bạn nghe đúng ý, chỉ sót một từ nhỏ được nói rất nhanh."],
+    "thieu-tu": ["chỗ bắt chưa trọn cụm từ", "bạn bắt được một phần của cụm. Nghe lại, đếm xem cụm có mấy từ."],
+    "thua-tu": ["chỗ viết thừa từ", "bạn nghe đúng, chỉ cần viết đúng phần còn thiếu của câu."],
+    "qua-dai": ["chỗ viết quá 4 từ", "trong đề thi, câu trả lời quá 4 từ không được điểm."],
+    "nghe-khac": ["chỗ nghe thành cụm khác", "nghe lại đúng đoạn ấy, chú ý từng tiếng."],
+    "bo-trong": ["chỗ còn bỏ trống", "lần sau bạn cứ ghi điều mình nghe được, rồi bấm “Đoán” cho câu ấy."],
+    "chinh-ta": ["chỗ tai nghe đúng, tay viết sai chính tả", "chính tả không hạ bậc nghe của bạn. Bạn chép lại cụm đúng ba lần."],
+    "chon": ["câu chọn chưa đúng", "nghe lại đoạn có câu trả lời rồi chọn lại."]
+  };
+  function dong(o, bt, lop, tieu, giai, nut) {
+    var d = tao("div", null, "dong"), b = tao("div", bt, "bt" + (lop ? " " + lop : ""));
+    b.setAttribute("aria-hidden", "true");
+    d.appendChild(b);
+    var g = tao("div"); g.appendChild(tao("b", tieu)); if (giai) g.appendChild(tao("span", giai, "giai")); d.appendChild(g);
+    if (nut) d.appendChild(nut);
+    o.appendChild(d);
+    return g;
+  }
+  function vachBac(bac) {
+    var o = tao("div", null, "bac"); o.setAttribute("role", "img"); o.setAttribute("aria-label", "Bậc " + bac + " trên 4: " + DoiTai.BAC[bac]);
+    for (var i = 1; i <= 4; i++) { var d = tao("div", null, i < bac ? "qua" : i === bac ? "nay" : ""); d.appendChild(tao("i")); d.appendChild(document.createTextNode(DoiTai.BAC[i])); o.appendChild(d); }
+    return o;
+  }
+
+  function hienChamBai(kqMay, traLoi, phut) {
     $("loi").hidden = true;
-    var diem = 0, tong = 0, ct = kqMay.chiTiet || {};
-    var mauDT = $("dien-tu").children, mauTN = $("trac-nghiem").children;
-    var kq = { tongDT: 0, dungDT: 0, tongTN: 0, dungTN: 0, loai: {}, kyNangTot: [], kyNangYeu: [] };
-    function ghiKyNang(c, dung) {
-      if (!c.kyNangNghe) return;
-      var ds = dung ? kq.kyNangTot : kq.kyNangYeu;
-      if (ds.indexOf(c.kyNangNghe) === -1) ds.push(c.kyNangNghe);
-    }
-    (bai.dienTu || []).forEach(function (_, i) {
-      var c = ct["dt" + (i + 1)] || {}, tra = traLoi["dt" + (i + 1)] || "";
-      var dapAn = [].concat(c.chapNhan || c.dapAn || []);
-      tong += 1; kq.tongDT += 1;
-      mauDT[i].querySelector("input").readOnly = true;
-      ghiKyNang(c, !!c.dung);
-      if (c.dung) {
-        diem += 1; kq.dungDT += 1;
-        hienKetQua(mauDT[i], true, "Đúng rồi.", c.giaiThich || "");
+    var ct = kqMay.chiTiet || {}, diem = 0, tong = 0, loiGui = {};
+    var truocDo = DoiTai.doc(), lan = kqMay.vaoHoSo && kqMay.lan ? kqMay.lan : DoiTai.soLanTruoc(bai.ma) + 1;
+    dsCau.forEach(function (cau) {
+      var c = ct[cau.id] || {}, tra = traLoi[cau.id] || "";
+      cau.c = c; cau.dung = c.choCham ? null : !!c.dung; cau.doan = c.doan && c.doan.length === 2 ? c.doan : null;
+      tong += 1; if (cau.dung) diem += 1;
+      cau.nutChac.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+      if (cau.loai === "dien") {
+        cau.o.readOnly = true;
+        var dapAn = [].concat(c.chapNhan || c.dapAn || []);
+        if (cau.dung) {
+          cau.cum = dapAn.filter(function (d) { return chuan(d) === chuan(tra); })[0] || tra.trim();
+          hienKetQua(cau.khoi, true, "Đúng rồi.", c.giaiThich || "");
+        } else {
+          var cd = chanDoan(tra, dapAn.length ? dapAn : [""]);
+          cau.loi = cd.loai; loiGui[cau.id] = cd.loai;
+          khungDoiChieu(hienKetQua(cau.khoi, false, cd.loi, ""), cau, c);
+        }
       } else {
-        var cd = chanDoan(tra, dapAn.length ? dapAn : [""]);
-        kq.loai[cd.loai] = (kq.loai[cd.loai] || 0) + 1;
-        var khung = hienKetQua(mauDT[i], false, cd.loi,
-          "Đáp án: " + (dapAn[0] || "") + ". " + (c.giaiThich || "") + (c.meo ? " Mẹo: " + c.meo : ""));
-        if (c.doan && c.doan.length === 2) { khung.appendChild(tao("br")); khung.appendChild(nutNgheLai(c.doan)); }
+        cau.khoi.querySelectorAll("input").forEach(function (o) { o.disabled = true; });
+        if (cau.dung) hienKetQua(cau.khoi, true, "Đúng rồi.", c.giaiThich || "");
+        else khungDoiChieu(hienKetQua(cau.khoi, false, traLoi[cau.id] !== undefined ? "Chưa đúng. Bạn nghe lại đoạn này rồi chọn lại." : "Bạn chưa chọn câu này. Bạn nghe lại đoạn này rồi chọn.", ""), cau, c);
       }
     });
-    (bai.tracNghiem || []).forEach(function (_, i) {
-      var c = ct["tn" + (i + 1)] || {}, chon = traLoi["tn" + (i + 1)] !== undefined;
-      tong += 1; kq.tongTN += 1;
-      if (c.dung) { diem += 1; kq.dungTN += 1; }
-      ghiKyNang(c, !!c.dung);
-      mauTN[i].querySelectorAll("input").forEach(function (o) { o.disabled = true; });
-      var dau = c.dung ? "Đúng rồi." : (chon ? "Chưa đúng." : "Bạn chưa chọn câu này.");
-      var khung = hienKetQua(mauTN[i], !!c.dung, dau,
-        "Đáp án: " + String.fromCharCode(65 + Number(c.dapAn)) + ". " + (c.giaiThich || ""));
-      if (!c.dung && c.doan && c.doan.length === 2) { khung.appendChild(tao("br")); khung.appendChild(nutNgheLai(c.doan)); }
-    });
-    kq.kyNangTot = kq.kyNangTot.filter(function (k) { return kq.kyNangYeu.indexOf(k) === -1; });
+    // Ghi bản làm vào máy này (để tính bậc, Túi từ, điều đôi tai đã làm được), trừ bài mẫu.
+    var banNay = { bai: bai.ma, tieuDe: bai.tieuDe, tuan: bai.tuan || 0, lan: lan, luc: Date.now(), lanNghe: soLanNghe, cham: nghePham,
+      giong: bai.giong || "", doDai: Math.round(doDai), wpm: DoiTai.tuMoiPhut(kqMay.banChepLoi, doDai), phut: phut || 0, media: bai.media,
+      cau: dsCau.map(function (c) { return { id: c.id, loai: c.loai, viec: c.viec, dung: c.dung, loi: c.loi || null, chac: c.chac || null,
+        doiCach: c.doiCach, doan: c.doan, cum: c.cum || "" }; }) };
+    var sauDo = bai.laBaiMau ? truocDo : DoiTai.them(banNay);
+    var ma = layMa();
+    if (DOI_TAI_MAY_CHU && kqMay.vaoHoSo && Object.keys(loiGui).length) goi("ln_ghi_loi", { p_ma: ma, p_bai: bai.ma, p_loi: loiGui }).catch(function () {});
 
     $("nop").textContent = "Bạn đã nộp bài";
     capNhatDem();
     $("chep").textContent = kqMay.banChepLoi || "";
     var bang = $("cum-tu");
-    (bai.cumTu || []).forEach(function (c) {
-      var tr = tao("tr"); tr.appendChild(tao("td", c.cum)); tr.appendChild(tao("td", c.nghia));
-      bang.appendChild(tr);
-    });
+    (bai.cumTu || []).forEach(function (c) { var tr = tao("tr"); tr.appendChild(tao("td", c.cum)); tr.appendChild(tao("td", c.nghia)); bang.appendChild(tr); });
     $("khung-chep").hidden = false;
     if (bai.nguon && bai.nguon.ten) {
       var f = $("nguon"); f.textContent = "Nguồn bản ghi: ";
@@ -499,44 +768,118 @@
       else f.appendChild(document.createTextNode(bai.nguon.ten));
       if (bai.nguon.giayPhep) f.appendChild(document.createTextNode(". " + bai.nguon.giayPhep));
     }
-    $("ho-so").textContent = kqMay.vaoHoSo
-      ? "Kết quả lần " + kqMay.lan + " đã ghi vào hồ sơ học tập của " + kqMay.ten + "."
-      : kqMay.baiMau ? "Bài mẫu không ghi vào hồ sơ."
-      : "Kết quả này chưa ghi vào hồ sơ, vì trang chưa có đường dẫn riêng của bạn. Bạn mở đường dẫn riêng cô gửi cho gia đình rồi làm lại nhé.";
-    vietNhanXet(kq, diem, tong);
-    $("nhan-xet").scrollIntoView({ behavior: "smooth", block: "start" });
+    vietManC(kqMay, diem, tong, lan, phut, truocDo, sauDo, ma);
+    // Màn C nằm ngay trên máy nghe: bạn nhìn lại trước, rồi nghe lại từng đoạn ở bên dưới.
+    $("ket-qua").hidden = false;
+    $("kq-td").focus({ preventScroll: true });
+    $("ket-qua").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function vietManC(kqMay, diem, tong, lan, phut, truocDo, sauDo, ma) {
+    $("kq-meta").textContent = bai.tieuDe + " · lần " + lan + (phut >= 1 ? " · " + Math.round(phut) + " phút" : "");
+    var o = $("kq-ba"); o.textContent = "";
+    var sai = dsCau.filter(function (c) { return c.dung === false; });
+
+    // 1. Đúng bao nhiêu, tai bắt tốt gì
+    var theoViec = {};
+    dsCau.forEach(function (c) { if (c.dung === null) return; var v = theoViec[c.viec] || (theoViec[c.viec] = { dung: 0, tong: 0 }); v.tong += 1; if (c.dung) v.dung += 1; });
+    var tot = Object.keys(theoViec).filter(function (v) { return theoViec[v].tong >= 2 && theoViec[v].dung === theoViec[v].tong; })
+      .sort(function (a, b) { return theoViec[b].tong - theoViec[a].tong; });
+    if (diem === tong) dong(o, "✓", "la", "Bạn nghe đúng cả " + tong + " câu", "Bạn nghe trọn cả bài bằng chính đôi tai mình. Bạn đọc bản chép lời để thấy mình đã hiểu những gì.");
+    else if (diem) dong(o, "✓", "la", "Bạn nghe đúng " + diem + " trên " + tong + " câu",
+      tot.length ? "Tai bạn bắt chắc " + DoiTai.VIEC[tot[0]].phu + ": cả " + theoViec[tot[0]].tong + " câu loại này đều đúng."
+        : "Bạn đã bắt được " + diem + " câu bằng chính đôi tai mình.");
+    else dong(o, "♪", "", "Bài này còn khó với đôi tai bạn", "Điều đó bình thường khi nghe tiếng Anh thật. Bạn nghe lại từng đoạn ở bên dưới, rồi tự đối chiếu.");
+
+    // 2. Còn trượt ở đâu, kèm nút nghe lại đúng đoạn
+    var nhom = {};
+    sai.forEach(function (c) { var k = c.loai === "dien" ? c.loi : "chon"; (nhom[k] = nhom[k] || []).push(c); });
+    var khoa = Object.keys(nhom).sort(function (a, b) { return nhom[b].length - nhom[a].length; });
+    if (khoa.length) {
+      var k0 = khoa[0], ds0 = nhom[k0], dauDoan = ds0.filter(function (c) { return c.doan; })[0];
+      var nut = dauDoan ? nutNgheLai(dauDoan.doan, "▶ Nghe lại đoạn " + doanThu(dauDoan.doan[0])) : null;
+      var giai = noiCau(ds0.map(function (c) { return c.so; })).replace(/^c/, "C") + ": " + TRUOT[k0][1];
+      if (khoa.length > 1) giai += " Còn: " + khoa.slice(1).map(function (k) { return nhom[k].length + " " + TRUOT[k][0] + " (" + noiCau(nhom[k].map(function (c) { return c.so; })) + ")"; }).join("; ") + ".";
+      dong(o, "!", "mat", soChu(ds0.length) + " " + TRUOT[k0][0], giai, nut);
+    }
+
+    // 3. Độ chắc: câu "chắc mà sai" được sửa trước
+    var chacSai = sai.filter(function (c) { return c.chac === "chac" && c.loi !== "chinh-ta"; });
+    var daChac = dsCau.filter(function (c) { return c.chac === "chac" && c.dung !== null; });
+    if (chacSai.length) dong(o, String(chacSai.length), "mat", soChu(chacSai.length) + " chỗ “chắc mà sai”: " + noiCau(chacSai.map(function (c) { return c.so; })),
+      "Bạn bấm “Chắc” nhưng tai đã bắt nhầm. Chỗ này được sửa trước tiên: nghe lại đúng đoạn ấy rồi tự đối chiếu.");
+    else if (daChac.length) dong(o, "✓", "la", "Bạn bấm “Chắc” " + daChac.length + " câu, đúng cả " + daChac.length, "Tai bạn biết rõ mình đã nghe ra điều gì. Đó là cách nghe để hiểu, không nghe để đoán.");
+    else if (!dsCau.some(function (c) { return c.chac; })) dong(o, "?", "", "Lần sau bạn chạm “Chắc · Hơi chắc · Đoán” ở mỗi câu", "Biết mình chắc đến đâu giúp bạn sửa đúng chỗ trước.");
+
+    // Khối "Bài này đã ghi vào hồ sơ" (khuôn Soi lại): bậc của năm việc, giọt mật của tuần
+    var h = $("kq-hs"); h.textContent = "";
+    h.appendChild(tao("h3", kqMay.vaoHoSo ? "Bài này đã ghi vào hồ sơ của bạn" : kqMay.baiMau ? "Bài mẫu không ghi vào hồ sơ" : "Kết quả này chưa ghi vào hồ sơ"));
+    if (!kqMay.vaoHoSo && !kqMay.baiMau) h.appendChild(tao("p", "Trang chưa có đường dẫn riêng của bạn. Bạn mở đường dẫn riêng cô gửi cho gia đình rồi làm lại nhé. Đôi tai bạn vẫn được ghi trên máy này.", "ghichu"));
+    if (!kqMay.baiMau) {
+      var tr = DoiTai.tinh(truocDo), sa = DoiTai.tinh(sauDo), viecBai = Object.keys(theoViec);
+      var chon = viecBai.filter(function (v) { return sa.viec[v] && (!tr.viec[v] || sa.viec[v].bac > tr.viec[v].bac); })
+        .sort(function (a, b) { return theoViec[b].tong - theoViec[a].tong || sa.viec[b].bac - sa.viec[a].bac; })[0];
+      var len = !!chon;
+      if (!chon) chon = viecBai.filter(function (v) { return sa.viec[v]; }).sort(function (a, b) { return theoViec[b].tong - theoViec[a].tong; })[0];
+      if (chon) {
+        var t = sa.viec[chon], ten = DoiTai.VIEC[chon].ten, bac = DoiTai.BAC[t.bac];
+        var dieuKien = t.bac >= 3 ? ", chỉ nghe 2 lượt ở tốc độ gốc, đúng như phòng thi."
+          : t.bac === 2 && t.nThi === t.tong ? ", chỉ nghe 2 lượt ở tốc độ gốc."
+          : t.bac === 2 ? ". Bạn có nghe thêm lượt hoặc nghe chậm: tai đang kiên nhẫn tìm cho ra."
+          : ". Bạn đã chịu nghe lại để tìm cho ra: người nghe giỏi nào cũng bắt đầu từ đây.";
+        var g = dong(h, len ? "↑" : "♪", "", ten + " (" + DoiTai.VIEC[chon].phu + ") " + (len ? "lên bậc “" + bac + "”" : "đang ở bậc “" + bac + "”"),
+          (lan > 1 && !len ? "Bậc tính ở lần nộp đầu của mỗi bài, lần làm lại để tai quen thêm. " : "") +
+          "Qua " + t.bai + " bài, lần nộp đầu bạn đúng " + t.dung + "/" + t.tong + " câu loại này" + dieuKien + " " + DoiTai.buocToi(chon, t));
+        g.appendChild(vachBac(t.bac));
+      }
+      if (bai.tuan) {
+        var w = sa.tuan[bai.tuan], can = Math.round(0.8 * 15 * 2);
+        if (DoiTai.coGiot(w, 2)) dong(h, "♥", "la", "Một giọt mật cho tuần " + bai.tuan, "Bạn nghe đủ giờ và đúng từ 7 trên 10 câu ở lần đầu. Tuần nào đủ hai điều này thì tuần ấy có giọt mật.");
+        else dong(h, "♥", "", "Giọt mật tuần " + bai.tuan + " đang chờ", "Tuần nào bạn nghe đủ khoảng " + can + " phút và đúng từ 7 trên 10 câu ở lần đầu thì có giọt mật. Tuần này bạn đã nghe " + Math.round(w ? w.phut : 0) + " phút.");
+      }
+    }
+    var hang = tao("div", null, "hang-nut");
+    if (ma && kqMay.vaoHoSo) { var a = tao("a", "Mở hồ sơ của bạn", "nut-tim"); a.href = "https://tramtuduy.org/hoc-sinh/ho-so/?ma=" + encodeURIComponent(ma); hang.appendChild(a); }
+    if (sai.length) {
+      var b = tao("button", "Tự đối chiếu " + sai.length + " chỗ chưa đúng", "nut-vien"); b.type = "button";
+      b.addEventListener("click", function () { sai[0].khoi.scrollIntoView({ behavior: "smooth", block: "start" }); var x = sai[0].khoi.querySelector(".doi-chieu input, .doi-chieu button"); if (x) setTimeout(function () { x.focus({ preventScroll: true }); }, 400); });
+      hang.appendChild(b);
+    }
+    if (hang.children.length) h.appendChild(hang);
   }
 
   function hienBai() {
-    document.title = bai.tieuDe + " – Luyện nghe";
+    document.title = bai.tieuDe + " – Luyện nghe – Trạm Tư Duy";
     $("tieude").textContent = bai.tieuDe;
-    var nhan = $("nhan");
-    [bai.tuan ? "Tuần " + bai.tuan : "", bai.bac, bai.giong ? "Giọng " + bai.giong : "", bai.thoiLuong]
-      .forEach(function (n) { if (n) nhan.appendChild(tao("span", n)); });
+    var soBai = /-bai-(\d+)$/.exec(bai.ma || "");
+    $("nhan-tuan").textContent = bai.tuan ? "Luyện nghe · Tuần " + bai.tuan + (soBai ? " · Bài " + soBai[1] : "") : "Luyện nghe · Bài mẫu";
+    $("meta").textContent = [bai.bac, bai.giong ? "giọng " + bai.giong : "", bai.thoiLuong].filter(Boolean).join(" · ");
     if (bai.laBaiMau) baoLoi("Đây là bài mẫu để xem giao diện. Bài này chưa có bản ghi thật.");
-    dungMayPhat(); dungDienTu(); dungTracNghiem();
+    dungDienTu(); dungTracNghiem(); dungMayPhat();
+    $("buoc").hidden = false;
     $("khung-nghe").hidden = false;
     $("bai-lam").hidden = false;
     $("bai-lam").addEventListener("submit", nopBai);
+    $("lam-lai").addEventListener("click", function () { location.reload(); });
     capNhatDem();
     // Tên bài gốc có thể lộ đáp án, nên trước khi nộp chỉ ghi tên nguồn chung; nộp xong mới hiện tên bài và đường dẫn.
     $("nguon").textContent = "Bản ghi: VOA Learning English (learningenglish.voanews.com), phạm vi công cộng.";
   }
 
-  var ma = new URLSearchParams(location.search).get("bai") || "";
-  if (!/^[a-z0-9-]+$/.test(ma)) {
+  var maBai = new URLSearchParams(location.search).get("bai") || "";
+  if (!/^[a-z0-9-]+$/.test(maBai)) {
     $("tieude").textContent = "Luyện nghe";
-    baoLoi("Đường dẫn chưa có mã bài. Bạn quay lại danh sách bài nghe để chọn bài nhé.");
+    baoLoi("Đường dẫn chưa có mã bài. Bạn quay lại trang Đôi tai của bạn để chọn bài nhé.");
     return;
   }
-  fetch("bai/" + ma + ".json", { cache: "no-cache" })
+  fetch("bai/" + maBai + ".json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
-      bai = d; bai.ma = bai.ma || ma;
-      var t = bai.moLuc ? Date.parse(bai.moLuc) : 0;
-      if (t && Date.now() < t) {  // chưa tới giờ mở (QĐ-060): không hiện câu hỏi, không phát bản ghi
+      bai = d; bai.ma = bai.ma || maBai;
+      var t = GioMo.khoaToi(bai, !!layMa());
+      if (t) {  // chưa tới giờ mở (cô 08/12, gio-mo.js): không hiện câu hỏi, không phát bản ghi
         var g = new Date(t + 7 * 3600 * 1000), hai = function (n) { return (n < 10 ? "0" : "") + n; };
-        $("tieude").textContent = "Luyện nghe";
+        $("tieude").textContent = "Bài này chưa mở";
         baoLoi("Bài này mở lúc " + g.getUTCHours() + ":" + hai(g.getUTCMinutes()) + " ngày " + hai(g.getUTCDate()) + "/" +
           hai(g.getUTCMonth() + 1) + "/" + g.getUTCFullYear() + ". Bạn quay lại đúng giờ nhé.");
         return;
@@ -545,7 +888,7 @@
     })
     .catch(function () {
       $("tieude").textContent = "Luyện nghe";
-      baoLoi("Chưa tìm thấy bài “" + ma + "”. Bạn báo cô giúp nhé.");
+      baoLoi("Chưa tìm thấy bài “" + maBai + "”. Bạn báo cô giúp nhé.");
     });
 })();
 </script>
