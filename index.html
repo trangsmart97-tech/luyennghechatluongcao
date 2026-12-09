@@ -340,6 +340,8 @@ footer.nguon > div { max-width:960px; margin:0 auto; }
         var nut = $("chuyen-nut");
         if (cho) {
           nut.href = "nghe.html?bai=" + encodeURIComponent(b0.ma);
+          // Nút "Mở bài" ở Phòng học (?vao=cho, cô Trang duyệt 09/12): vào thẳng chuyến đang chờ, không dừng ở trang tuần.
+          if (new URLSearchParams(location.search).get("vao") === "cho") { location.replace(nut.href); return; }
           docJson("bai/" + b0.ma + ".json").then(function (bai) {
             if (bai.tranh) $("chuyen-anh").src = bai.tranh;
             var nDT = (bai.dienTu || []).length, nTN = (bai.tracNghiem || []).length, v = $("chuyen-viec");
