@@ -330,6 +330,42 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
     capNhatBuoc();
   }
   function moKhoaTocDo() { moKhoa = true; capNhatDem(); }
+
+  // ----- Bản nháp trên máy (sửa lỗi 12/12, review #11): tải lại trang không mất câu đã điền, lựa chọn, mức chắc và số lượt đã nghe -----
+  var napXong = false;
+  function khoaNhap() { return "ln-nhap:" + (bai && bai.ma) + ":" + (layMa() || "khach"); }
+  function coBaiLam() { return soLanNghe > 0 || dsCau.some(function (c) { return c.chac || (c.loai === "dien" ? c.o.value.trim() : c.khoi.querySelector("input:checked")); }); }
+  function luuNhap() {
+    if (!napXong || !bai || bai.laBaiMau || daNop) return;
+    var tl = {}, chac = {};
+    dsCau.forEach(function (c) {
+      if (c.loai === "dien") { if (c.o.value) tl[c.id] = c.o.value; }
+      else { var o = c.khoi.querySelector("input:checked"); if (o) tl[c.id] = o.value; }
+      if (c.chac) chac[c.id] = c.chac;
+    });
+    try { localStorage.setItem(khoaNhap(), JSON.stringify({ luc: Date.now(), lan: soLanNghe, pham: nghePham, tl: tl, chac: chac })); } catch (e) { /* máy chặn lưu */ }
+  }
+  function xoaNhap() { try { localStorage.removeItem(khoaNhap()); } catch (e) { /* không sao */ } }
+  function napNhap() {
+    var n = null; try { n = JSON.parse(localStorage.getItem(khoaNhap()) || "null"); } catch (e) { n = null; }
+    if (n && Date.now() - (n.luc || 0) < 2 * 864e5 && !bai.laBaiMau) {
+      soLanNghe = Math.min(SO_LAN_NGHE, Number(n.lan) || 0); nghePham = !!n.pham;
+      dsCau.forEach(function (c) {
+        var v = n.tl && n.tl[c.id];
+        if (v !== undefined) {
+          if (c.loai === "dien") { c.o.value = v; c.o.size = Math.max(16, Math.min(40, String(v).length + 2)); }
+          else { var o = c.khoi.querySelector('input[value="' + String(v).replace(/[^0-9]/g, "") + '"]'); if (o) o.checked = true; }
+        }
+        if (n.chac && n.chac[c.id]) { c.chac = n.chac[c.id]; c.nutChac.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.chac === c.chac)); }); }
+      });
+      if (soLanNghe >= SO_LAN_NGHE) moKhoa = true;
+    }
+    napXong = true;
+    var f = $("bai-lam");
+    f.addEventListener("input", luuNhap); f.addEventListener("change", luuNhap);
+    f.addEventListener("click", function () { setTimeout(luuNhap, 0); });
+    window.addEventListener("beforeunload", function (e) { if (!daNop && coBaiLam()) { luuNhap(); e.preventDefault(); e.returnValue = ""; } });
+  }
   function datTocDo(v) {
     if (mayPhat) mayPhat.playbackRate = v;
     document.querySelectorAll("#tocdo button").forEach(function (b) { b.setAttribute("aria-pressed", String(parseFloat(b.dataset.tocdo) === v)); });
@@ -407,6 +443,7 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
       if (doanChon) { doanChon = null; capNhatSong(); return; }
       soLanNghe += 1;
       if (soLanNghe >= SO_LAN_NGHE && !moKhoa) moKhoaTocDo(); else capNhatDem();
+      luuNhap();
       hinhNut();
     });
     // Trước khi nghe đủ hai lượt: tốc độ gốc, như phòng thi.
@@ -693,7 +730,7 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
     var hoi = bai.laBaiMau ? Promise.resolve(chamTaiCho(traLoi))
       : ma ? goi("ln_nop", thamSo)
            : goi("ln_cham", { p_bai: bai.ma, p_tra_loi: traLoi });
-    hoi.then(function (kqMay) { hienChamBai(kqMay, traLoi, thamSo.p_phut || Math.round(giayHoc / 6) / 10); })
+    hoi.then(function (kqMay) { if (!bai.laBaiMau) xoaNhap(); hienChamBai(kqMay, traLoi, thamSo.p_phut || Math.round(giayHoc / 6) / 10); })
       .catch(function (loi) {
         daNop = false; $("nop").textContent = "Nộp bài"; capNhatDem();
         baoLoi(loi.message);
@@ -866,6 +903,7 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
     $("meta").textContent = [bai.bac, bai.giong ? "giọng " + bai.giong : "", bai.thoiLuong].filter(Boolean).join(" · ");
     if (bai.laBaiMau) baoLoi("Đây là bài mẫu để xem giao diện. Bài này chưa có bản ghi thật.");
     dungDienTu(); dungTracNghiem(); dungMayPhat();
+    napNhap(); if (mayPhat) hinhNut();
     $("buoc").hidden = false;
     $("khung-nghe").hidden = false;
     $("bai-lam").hidden = false;
