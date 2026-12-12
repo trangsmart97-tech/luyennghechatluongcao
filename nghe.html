@@ -857,7 +857,7 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
     // Khối "Bài này đã ghi vào hồ sơ" (khuôn Soi lại): bậc của năm việc, giọt mật của tuần
     var h = $("kq-hs"); h.textContent = "";
     h.appendChild(tao("h3", kqMay.vaoHoSo ? "Bài này đã ghi vào hồ sơ của bạn" : kqMay.baiMau ? "Bài mẫu không ghi vào hồ sơ" : "Kết quả này chưa ghi vào hồ sơ"));
-    if (!kqMay.vaoHoSo && !kqMay.baiMau) h.appendChild(tao("p", "Trang chưa có đường dẫn riêng của bạn. Bạn mở đường dẫn riêng cô gửi cho gia đình rồi làm lại nhé. Đôi tai bạn vẫn được ghi trên máy này.", "ghichu"));
+    if (!kqMay.vaoHoSo && !kqMay.baiMau) h.appendChild(tao("p", "Trang chưa nhận ra bạn nên bài này chưa vào hồ sơ. Bạn đăng nhập bằng tài khoản của bạn ở tramtuduy.org rồi làm lại nhé. Đôi tai bạn vẫn được ghi trên máy này.", "ghichu"));
     if (!kqMay.baiMau) {
       var tr = DoiTai.tinh(truocDo), sa = DoiTai.tinh(sauDo), viecBai = Object.keys(theoViec);
       var chon = viecBai.filter(function (v) { return sa.viec[v] && sa.viec[v].bac > 0 && (!tr.viec[v] || sa.viec[v].bac > tr.viec[v].bac); })
