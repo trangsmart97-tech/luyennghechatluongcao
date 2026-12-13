@@ -47,6 +47,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .duong-buoc li.qua::before { content:"✓"; background:var(--cat); color:var(--tim); }
 .duong-buoc li.qua::after, .duong-buoc li.dang::after { background:var(--cat); }
 .duong-buoc li.dang { color:var(--tim); font-weight:700; }
+/* Trước khi nghe (13/12, buổi hướng dẫn 16:30): đánh dấu đã đọc câu hỏi; thử tiếng 10 giây không tính lượt (luật phòng thi chung) */
+.truoc-nghe { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 14px; }
+.truoc-nghe[hidden] { display:none; }
+.nut-nho { font:inherit; font-size:15px; min-height:44px; padding:8px 16px; border-radius:999px; border:1.5px solid var(--tim); background:#fff; color:var(--tim); cursor:pointer; }
+.nut-nho span { color:var(--chu-phu); font-size:13.5px; }
+.nut-nho[aria-pressed="true"] { background:var(--cat); border-color:var(--cat); }
 .duong-buoc li.dang::before { background:var(--tim); color:#fff; box-shadow:0 0 0 5px rgba(43,28,71,.13); }
 
 main.khung { padding-bottom:12px; }
@@ -182,7 +188,7 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
   <h1 class="serif" id="tieude">Đang mở bài nghe…</h1>
   <p class="meta" id="meta"></p>
   <ol class="duong-buoc" id="buoc" aria-label="Các bước của bài nghe" hidden>
-    <li data-s="1">Đọc câu hỏi</li><li data-s="2">Nghe 2 lượt</li><li data-s="3">Viết điều nghe được</li><li data-s="4">Nhìn lại</li>
+    <li data-s="1">Đọc câu hỏi</li><li data-s="2">Nghe lượt 1</li><li data-s="3">Nghe lượt 2</li><li data-s="4">Viết điều nghe được</li><li data-s="5">Nhìn lại</li>
   </ol>
 </div></div>
 
@@ -198,6 +204,10 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
   </section>
 
   <section class="may" id="khung-nghe" hidden aria-label="Máy nghe">
+    <div class="truoc-nghe" id="truoc-nghe">
+      <button type="button" class="nut-nho" id="da-doc" aria-pressed="false">Mình đã đọc xong câu hỏi</button>
+      <button type="button" class="nut-nho" id="thu-tieng">🔈 Thử tiếng 10 giây <span>(không tính lượt)</span></button>
+    </div>
     <div class="may-hang">
       <button type="button" class="phat" id="phat" aria-label="Nghe">
         <svg viewBox="0 0 24 24" aria-hidden="true" id="hinh-phat"><path d="M8 5.5v13l11-6.5z"/></svg>
@@ -288,16 +298,22 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
       if (i + 1 === n) ds[i].setAttribute("aria-current", "step"); else ds[i].removeAttribute("aria-current");
     }
   }
+  var daDoc = false;   // bước 1 xong: bạn bấm "Mình đã đọc xong câu hỏi" hoặc bấm ▶
   function capNhatBuoc() {
     var dangPhat = mayPhat && !mayPhat.paused, dan = "", kien = "";
-    if (daNop) { denBuoc(4); dan = "Bạn bấm vào sóng âm để nghe lại đúng chỗ mình muốn."; }
-    else if (moKhoa) { denBuoc(3); dan = "Bạn đã nghe đủ hai lượt. Giờ bạn viết đúng điều tai mình nghe được. Chưa chắc thì viết điều bạn bắt được, đừng đoán bừa."; }
+    if (daPhat) daDoc = true;
+    $("da-doc").setAttribute("aria-pressed", String(daDoc));
+    $("da-doc").textContent = daDoc ? "✓ Bạn đã đọc câu hỏi" : "Mình đã đọc xong câu hỏi";
+    $("truoc-nghe").hidden = daPhat || soLanNghe > 0 || daNop;
+    if (daNop) { denBuoc(5); dan = "Bạn bấm vào sóng âm để nghe lại đúng chỗ mình muốn."; }
+    else if (moKhoa) { denBuoc(4); dan = "Bạn đã nghe đủ hai lượt. Giờ bạn viết đúng điều tai mình nghe được. Chưa chắc thì viết điều bạn bắt được, đừng đoán bừa."; }
     else if (soLanNghe === 1) {
-      denBuoc(2);
+      denBuoc(3);
       if (dangPhat) dan = "Lượt 2: bạn nghe kỹ từng chỗ trống.";
       else kien = "Kiên: “Lượt 1 xong rồi. Bạn ghi nhanh vài chữ vừa bắt được vào ô nháp, rồi nghe lượt 2 để kiểm lại nhé.”";
     } else if (daPhat) { denBuoc(2); dan = "Lượt 1: bạn nghe lấy ý chính, chưa cần viết vội."; }
-    else { denBuoc(1); dan = "Bạn đọc lướt các câu hỏi bên dưới trước. Biết mình cần nghe điều gì thì tai sẽ bắt được ý. Sẵn sàng thì bấm ▶."; }
+    else if (daDoc) { denBuoc(2); dan = "Bước 2: bạn bấm ▶ để nghe lượt 1. Chưa nghe rõ tiếng thì bấm “Thử tiếng 10 giây” trước nhé."; }
+    else { denBuoc(1); dan = "Bước 1: bạn đọc lướt các câu hỏi bên dưới trước. Biết mình cần nghe điều gì thì tai sẽ bắt được ý. Đọc xong, bạn bấm “Mình đã đọc xong câu hỏi”."; }
     $("loi-dan").textContent = dan; $("loi-dan").hidden = !dan;
     $("loi-kien").textContent = kien; $("giua-luot").hidden = !kien;
     $("nhap").hidden = soLanNghe < 1 || daNop;
@@ -465,6 +481,16 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
       doanChon = null; mayPhat.currentTime = ty * doDai; mayPhat.play().catch(function () {});
     });
     document.querySelectorAll("#tocdo button").forEach(function (b) { b.addEventListener("click", function () { datTocDo(parseFloat(b.dataset.tocdo)); }); });
+    $("da-doc").addEventListener("click", function () { daDoc = true; capNhatBuoc(); $("phat").focus(); });
+    // Thử tiếng: máy phát riêng, 10 giây đầu, không tính lượt, không đổi daPhat.
+    var thu = null, hetThu = null;
+    $("thu-tieng").addEventListener("click", function () {
+      if (thu && !thu.paused) { thu.pause(); return; }
+      thu = thu || new Audio(bai.media); thu.currentTime = 0;
+      thu.play().catch(function () {});
+      clearTimeout(hetThu); hetThu = setTimeout(function () { thu.pause(); }, 10000);
+    });
+    $("phat").addEventListener("click", function () { if (thu) { thu.pause(); clearTimeout(hetThu); } }, true);
     hinhNut();
   }
 
