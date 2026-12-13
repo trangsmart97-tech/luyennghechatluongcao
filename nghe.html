@@ -52,6 +52,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 main.khung { padding-bottom:12px; }
 #khung-nghe, #ket-qua, .phan { scroll-margin-top:84px; }
 .canhbao { background:var(--mat-nen); border:1px solid var(--cat); border-radius:14px; padding:12px 16px; font-size:15.5px; margin:12px 0; }
+.canhbao a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
 
 /* Máy nghe: nút phát, sóng âm chia đoạn, hai lượt */
 .may { background:#fff; border:1px solid var(--vien); border-radius:22px; padding:18px 20px; }
@@ -960,6 +961,16 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
         baoLoi("Bài này mở lúc " + g.getUTCHours() + ":" + hai(g.getUTCMinutes()) + " ngày " + hai(g.getUTCDate()) + "/" +
           hai(g.getUTCMonth() + 1) + "/" + g.getUTCFullYear() + ". Bạn quay lại đúng giờ nhé.");
         return;
+      }
+      // Máy lạ (không mã) mở thẳng một bài thật: báo ngay là bài chưa được lưu (S7 K4, điều phối duyệt 13/12).
+      if (!layMa() && !bai.laBaiMau) {
+        var o = $("ma-sai"), a = tao("a", "Về Phòng học");
+        a.href = "https://tramtuduy.org/phong-hoc/";
+        o.textContent = "";
+        o.appendChild(tao("b", "Trạm chưa nhận ra bạn trên máy này. "));
+        o.appendChild(document.createTextNode("Bạn đăng nhập bằng tài khoản của bạn ở tramtuduy.org, rồi mở lại trang này nhé. Bài làm bây giờ là bài nghe thử, chưa được lưu. "));
+        o.appendChild(a);
+        o.hidden = false;
       }
       hienBai();
     })
