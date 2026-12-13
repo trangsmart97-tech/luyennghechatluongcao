@@ -259,6 +259,8 @@ footer.nguon > div { max-width:960px; margin:0 auto; }
   var ma = new URLSearchParams(location.search).get("ma") || "";
   try { if (/^[0-9a-z]{24,64}$/.test(ma)) localStorage.setItem("luyennghe-ma", ma); else ma = localStorage.getItem("luyennghe-ma") || ""; } catch (e) {}
   if (!/^[0-9a-z]{24,64}$/.test(ma)) ma = "";
+  // Đường dẫn sang trang nghe kèm mã đang dùng ở đây (sửa lỗi 13/12): mã cũ còn nhớ trên máy không thắng được mã này.
+  function lienKetNghe(maBai) { return "nghe.html?bai=" + encodeURIComponent(maBai) + (ma ? "&ma=" + encodeURIComponent(ma) : ""); }
   function rpc(ham, ts) {
     return fetch(CAU_HINH.supabase + "/rest/v1/rpc/" + ham, { method: "POST", headers: { "Content-Type": "application/json", apikey: CAU_HINH.khoaCongKhai },
       body: JSON.stringify(ts) }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
@@ -339,7 +341,7 @@ footer.nguon > div { max-width:960px; margin:0 auto; }
         $("chuyen-anh").src = tranhCua(b0.chuDe); $("chuyen-anh").alt = "Ảnh minh hoạ chủ đề " + b0.chuDe.toLowerCase();
         var nut = $("chuyen-nut");
         if (cho) {
-          nut.href = "nghe.html?bai=" + encodeURIComponent(b0.ma);
+          nut.href = lienKetNghe(b0.ma);
           // Nút "Mở bài" ở Phòng học (?vao=cho, cô Trang duyệt 09/12): vào thẳng chuyến đang chờ, không dừng ở trang tuần.
           if (new URLSearchParams(location.search).get("vao") === "cho") { location.replace(nut.href); return; }
           docJson("bai/" + b0.ma + ".json").then(function (bai) {
@@ -372,7 +374,7 @@ footer.nguon > div { max-width:960px; margin:0 auto; }
           o.appendChild(tao("p", co ? b.chuDe + " · giọng " + co.giong + " · " + co.thoiLuong +
             (lam && !lam.tuMay ? " · đã nghe " + lam.lan + " lần" : lam ? " · đã nghe" : "") : "Giọng " + b.giong));
           li.appendChild(o);
-          if (co) { var a = tao("a", lam ? "Nghe lại" : "Vào nghe →", "nut" + (lam ? "" : " chinh")); a.href = "nghe.html?bai=" + encodeURIComponent(b.ma); li.appendChild(a); }
+          if (co) { var a = tao("a", lam ? "Nghe lại" : "Vào nghe →", "nut" + (lam ? "" : " chinh")); a.href = lienKetNghe(b.ma); li.appendChild(a); }
           else li.appendChild(tao("span", choMo[b.ma] || "Chưa mở", "bai__mo"));
           dsb.appendChild(li);
         });

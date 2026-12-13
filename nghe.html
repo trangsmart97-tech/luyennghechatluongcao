@@ -176,7 +176,7 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
 <script src="https://tramtuduy.org/thanh-cong-cu/thanh-cong-cu.js"></script>
 
 <div class="dau"><div class="khung">
-  <a class="ve" href="index.html">← Đôi tai của bạn</a>
+  <a class="ve" id="ve" href="index.html">← Đôi tai của bạn</a>
   <p class="mat-nho" id="nhan-tuan">Luyện nghe · Đôi tai thám hiểm</p>
   <h1 class="serif" id="tieude">Đang mở bài nghe…</h1>
   <p class="meta" id="meta"></p>
@@ -186,6 +186,7 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
 </div></div>
 
 <main class="khung">
+  <div class="canhbao" id="ma-sai" role="status" hidden></div>
   <div class="canhbao" id="loi" role="status" hidden></div>
 
   <section class="ket-qua" id="ket-qua" hidden aria-labelledby="kq-td">
@@ -668,9 +669,10 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
   }
 
   // ----- Mã riêng của học sinh: cô gửi đường dẫn có ?ma=…; trang nhớ mã trên máy này -----
-  var KHOA_MA = "luyennghe-ma";
+  var KHOA_MA = "luyennghe-ma", maSai = "";
   function layMa() {
     var m = new URLSearchParams(location.search).get("ma") || "";
+    if (maSai) return "";   // máy chủ đã báo mã này không đúng: làm bài như khách, không gửi mã nữa
     try {
       if (/^[0-9a-z]{24,64}$/.test(m)) localStorage.setItem(KHOA_MA, m);
       else m = localStorage.getItem(KHOA_MA) || "";
@@ -913,6 +915,33 @@ footer.nguon { color:var(--chu-phu); font-size:14px; padding:28px 0 48px; }
     // Tên bài gốc có thể lộ đáp án, nên trước khi nộp chỉ ghi tên nguồn chung; nộp xong mới hiện tên bài và đường dẫn.
     $("nguon").textContent = "Bản ghi: VOA Learning English (learningenglish.voanews.com), phạm vi công cộng.";
   }
+
+  // Kiểm mã ngay khi mở bài (sửa lỗi 13/12): mã sai thì báo trước khi bạn nghe, không đợi tới lúc nộp.
+  // ln_vao là lời gọi xem, không tính máy. Chỉ báo khi máy chủ trả lời rõ là mã không đúng; mất mạng thì không báo.
+  function kiemMa() {
+    var ma = layMa();
+    if (!ma) return;
+    fetch(CAU_HINH.supabase + "/rest/v1/rpc/ln_vao", { method: "POST",
+      headers: { "Content-Type": "application/json", apikey: CAU_HINH.khoaCongKhai }, body: JSON.stringify({ p_ma: ma }) })
+      .then(function (r) {
+        if (r.ok || r.status !== 400) return;
+        return r.json().catch(function () { return null; }).then(function (d) {
+          if (!d || !/chưa đúng/.test(d.message || "")) return;
+          maSai = ma;
+          try { [KHOA_MA, "luyende-ma"].forEach(function (k) { if (localStorage.getItem(k) === ma) localStorage.removeItem(k); }); } catch (e) {}
+          var o = $("ma-sai"), a = tao("a", "Đăng nhập ở tramtuduy.org");
+          a.href = "https://tramtuduy.org/#/dang-nhap";
+          o.textContent = "";
+          o.appendChild(tao("b", "Kiên chưa nhận ra bạn trên máy này. "));
+          o.appendChild(document.createTextNode("Bài bạn làm bây giờ sẽ chưa vào hồ sơ của bạn. Bạn đăng nhập bằng tài khoản của bạn rồi mở lại bài này nhé. Nếu chỉ muốn nghe thử, bạn cứ làm bài như bình thường. "));
+          o.appendChild(a);
+          o.hidden = false;
+          $("ve").href = "index.html";
+        });
+      }).catch(function () { /* mất mạng: không báo nhầm */ });
+  }
+  kiemMa();
+  if (layMa()) $("ve").href = "index.html?ma=" + encodeURIComponent(layMa());
 
   var maBai = new URLSearchParams(location.search).get("bai") || "";
   if (!/^[a-z0-9-]+$/.test(maBai)) {
